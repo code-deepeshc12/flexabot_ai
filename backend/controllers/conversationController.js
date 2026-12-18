@@ -5,7 +5,7 @@ const DEFAULT_TITLE = 'New conversation';
 const MAX_TITLE_LENGTH = 150;
 const AUTO_TITLE_MAX_LENGTH = 50;
 const MAX_MESSAGE_LENGTH = 32000;
-const ALLOWED_ROLES = new Set(['user', 'assistant']);
+const INTERNAL_ALLOWED_ROLES = new Set(['user', 'assistant']);
 
 /**
  * Generate a concise, readable conversation title from the first user message.
@@ -273,108 +273,148 @@ const deleteConversation = async (req, res, next) => {
 };
 
 /**
+ * Internal atomic helper to persist a validated message (user or trusted backend assistant)
+ * and update conversation metadata inside a transaction.
+ */
+async function persistConversationMessage({
+    conversationId,
+    userId,
+    role,
+    content,
+    model = null
+}) {
+    if (typeof role !== 'string' || !INTERNAL_ALLOWED_ROLES.has(role)) {
+        throw new AppError('Invalid internal message role.', 500, 'INVALID_MESSAGE_ROLE');
+    }
+
+    if (typeof content !== 'string') {
+        throw new AppError('Message content is required and must be text.', 400, 'INVALID_MESSAGE_CONTENT');
+    }
+
+    const trimmedContent = content.trim();
+    if (!trimmedContent) {
+        throw new AppError('Message content cannot be empty.', 400, 'INVALID_MESSAGE_CONTENT');
+    }
+
+    if (trimmedContent.length > MAX_MESSAGE_LENGTH) {
+        throw new AppError(
+            `Message content must not exceed ${MAX_MESSAGE_LENGTH} characters.`,
+            400,
+            'INVALID_MESSAGE_CONTENT'
+        );
+    }
+
+    let cleanModel = null;
+    if (model !== undefined && model !== null) {
+        if (typeof model !== 'string' || model.trim().length > 100) {
+            throw new AppError('Model name must be a string up to 100 characters.', 400, 'INVALID_MODEL');
+        }
+        cleanModel = model.trim() || null;
+    }
+
+    return db.withTransaction(async connection => {
+        const [convRows] = await connection.execute(
+            `SELECT id, user_id, title, last_message_at
+             FROM conversations
+             WHERE id = ? AND user_id = ?
+             LIMIT 1`,
+            [conversationId, userId]
+        );
+
+        if (convRows.length === 0) {
+            throw new AppError('Conversation not found.', 404, 'RESOURCE_NOT_FOUND');
+        }
+
+        const conversation = convRows[0];
+
+        const [insertResult] = await connection.execute(
+            `INSERT INTO messages (conversation_id, user_id, role, content, model)
+             VALUES (?, ?, ?, ?, ?)`,
+            [conversationId, userId, role, trimmedContent, cleanModel]
+        );
+
+        let nextTitle = conversation.title;
+        if (role === 'user' && conversation.title === DEFAULT_TITLE) {
+            const [userMsgCountRows] = await connection.execute(
+                `SELECT COUNT(*) AS count
+                 FROM messages
+                 WHERE conversation_id = ? AND user_id = ? AND role = 'user'`,
+                [conversationId, userId]
+            );
+
+            if (Number(userMsgCountRows[0].count) === 1) {
+                nextTitle = generateConversationTitle(trimmedContent);
+            }
+        }
+
+        await connection.execute(
+            `UPDATE conversations
+             SET title = ?, last_message_at = CURRENT_TIMESTAMP
+             WHERE id = ? AND user_id = ?`,
+            [nextTitle, conversationId, userId]
+        );
+
+        const [msgRows] = await connection.execute(
+            `SELECT id, conversation_id, role, content, model, created_at
+             FROM messages
+             WHERE id = ? AND user_id = ?
+             LIMIT 1`,
+            [insertResult.insertId, userId]
+        );
+
+        const [updatedConvRows] = await connection.execute(
+            `SELECT id, user_id, title, is_archived, last_message_at, created_at, updated_at
+             FROM conversations
+             WHERE id = ? AND user_id = ?
+             LIMIT 1`,
+            [conversationId, userId]
+        );
+
+        return {
+            message: toMessageDto(msgRows[0]),
+            conversation: toConversationDto(updatedConvRows[0])
+        };
+    });
+}
+
+/**
+ * Trusted backend-only helper for persisting AI-generated assistant replies (Phase 4+).
+ * Never exposed directly to client HTTP requests.
+ */
+async function persistAssistantMessage({ conversationId, userId, content, model = null }) {
+    return persistConversationMessage({
+        conversationId,
+        userId,
+        role: 'assistant',
+        content,
+        model
+    });
+}
+
+/**
  * POST /api/conversations/:id/messages
- * Persist a user or assistant message in an owned conversation inside a transaction,
- * auto-titling the conversation on the first user message.
+ * Persist a client-submitted user message in an owned conversation.
+ * Client requests may only submit role "user".
  */
 const createMessage = async (req, res, next) => {
     try {
         const conversationId = Number(req.params.id);
         const body = req.body && typeof req.body === 'object' ? req.body : {};
-        const role = body.role === undefined ? 'user' : body.role;
-        const { content, model } = body;
 
-        if (typeof role !== 'string' || !ALLOWED_ROLES.has(role)) {
-            throw new AppError('Message role must be "user" or "assistant".', 400, 'INVALID_MESSAGE_ROLE');
-        }
-
-        if (typeof content !== 'string') {
-            throw new AppError('Message content is required and must be text.', 400, 'INVALID_MESSAGE_CONTENT');
-        }
-
-        const trimmedContent = content.trim();
-        if (!trimmedContent) {
-            throw new AppError('Message content cannot be empty.', 400, 'INVALID_MESSAGE_CONTENT');
-        }
-
-        if (trimmedContent.length > MAX_MESSAGE_LENGTH) {
+        if (body.role !== undefined && body.role !== 'user') {
             throw new AppError(
-                `Message content must not exceed ${MAX_MESSAGE_LENGTH} characters.`,
+                'Client requests may only submit messages with role "user".',
                 400,
-                'INVALID_MESSAGE_CONTENT'
+                'INVALID_MESSAGE_ROLE'
             );
         }
 
-        let cleanModel = null;
-        if (model !== undefined && model !== null) {
-            if (typeof model !== 'string' || model.trim().length > 100) {
-                throw new AppError('Model name must be a string up to 100 characters.', 400, 'INVALID_MODEL');
-            }
-            cleanModel = model.trim() || null;
-        }
-
-        const result = await db.withTransaction(async connection => {
-            const [convRows] = await connection.execute(
-                `SELECT id, user_id, title, last_message_at
-                 FROM conversations
-                 WHERE id = ? AND user_id = ?
-                 LIMIT 1`,
-                [conversationId, req.user.id]
-            );
-
-            if (convRows.length === 0) {
-                throw new AppError('Conversation not found.', 404, 'RESOURCE_NOT_FOUND');
-            }
-
-            const conversation = convRows[0];
-
-            const [insertResult] = await connection.execute(
-                `INSERT INTO messages (conversation_id, user_id, role, content, model)
-                 VALUES (?, ?, ?, ?, ?)`,
-                [conversationId, req.user.id, role, trimmedContent, cleanModel]
-            );
-
-            let nextTitle = conversation.title;
-            if (role === 'user' && conversation.title === DEFAULT_TITLE) {
-                const [userMsgCountRows] = await connection.execute(
-                    `SELECT COUNT(*) AS count
-                     FROM messages
-                     WHERE conversation_id = ? AND user_id = ? AND role = 'user'`,
-                    [conversationId, req.user.id]
-                );
-
-                if (Number(userMsgCountRows[0].count) === 1) {
-                    nextTitle = generateConversationTitle(trimmedContent);
-                }
-            }
-
-            await connection.execute(
-                `UPDATE conversations
-                 SET title = ?, last_message_at = CURRENT_TIMESTAMP
-                 WHERE id = ? AND user_id = ?`,
-                [nextTitle, conversationId, req.user.id]
-            );
-
-            const [msgRows] = await connection.execute(
-                `SELECT id, conversation_id, role, content, model, created_at
-                 FROM messages
-                 WHERE id = ? AND user_id = ?
-                 LIMIT 1`,
-                [insertResult.insertId, req.user.id]
-            );
-
-            const [updatedConvRows] = await connection.execute(
-                `SELECT id, user_id, title, is_archived, last_message_at, created_at, updated_at
-                 FROM conversations
-                 WHERE id = ? AND user_id = ?
-                 LIMIT 1`,
-                [conversationId, req.user.id]
-            );
-
-            return {
-                message: toMessageDto(msgRows[0]),
-                conversation: toConversationDto(updatedConvRows[0])
-            };
+        const result = await persistConversationMessage({
+            conversationId,
+            userId: req.user.id,
+            role: 'user',
+            content: body.content,
+            model: body.model
         });
 
         return res.status(201).json({
@@ -394,5 +434,6 @@ module.exports = {
     renameConversation,
     deleteConversation,
     createMessage,
+    persistAssistantMessage,
     generateConversationTitle
 };
