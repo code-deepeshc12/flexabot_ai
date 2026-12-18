@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your FlexaBot account and preferences.">
+
+    <title>Settings | FlexaBot</title>
+
+    <!-- Authentication Guard -->
+    <script src="script.js"></script>
+    <script>
+        if (!FlexaBot.auth.requireLogin()) {
+            // Redirecting to login.html
+        }
+
+        if (localStorage.getItem('flexabot-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .settings-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .settings-scroll::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .settings-link {
+            color: #475569;
+        }
+
+        .settings-link:hover {
+            background: #f1f5f9;
+        }
+
+        .settings-link.active {
+            background: #eef2ff;
+            color: #4f46e5;
+            font-weight: 600;
+        }
+
+        .dark .settings-link {
+            color: #cbd5e1;
+        }
+
+        .dark .settings-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .dark .settings-link.active {
+            background: rgba(99, 102, 241, 0.12);
+            color: #a5b4fc;
+        }
+
+        .dark .settings-link.active {
+            background: rgba(99, 102, 241, 0.12);
+            color: #a5b4fc;
+        }
+
+        .settings-section {
+            scroll-margin-top: 30px;
+        }
+
+        input,
+        select,
+        textarea {
+            color-scheme: light;
+        }
+
+        .dark input,
+        .dark select,
+        .dark textarea {
+            color-scheme: dark;
+        }
+    </style>
+</head>
+
+<body
+    class="h-screen overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#0b1020] dark:text-white transition-colors duration-300">
+
+    <div class="flex h-screen">
+
+        <!-- Sidebar -->
+        <aside id="sidebar"
+            class="fixed inset-y-0 left-0 z-40 w-72 bg-white dark:bg-[#101729] border-r border-slate-200 dark:border-white/10 flex flex-col transition-transform duration-300 -translate-x-full md:translate-x-0 md:static">
+
+            <!-- Sidebar Header -->
+            <div class="h-20 px-5 flex items-center justify-between border-b border-slate-200 dark:border-white/10">
+
+                <a href="index.html" class="flex items-center gap-3">
+
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/20">
+                        F
+                    </div>
+
+                    <span class="text-xl font-extrabold tracking-tight">
+                        Flexa<span class="gradient-text">Bot</span>
+                    </span>
+
+                </a>
+
+                <button id="closeSidebar" class="md:hidden text-xl text-slate-500 hover:text-indigo-500">
+                    ×
+                </button>
+
+            </div>
+
+            <!-- Navigation -->
+            <div class="p-4">
+
+                <a href="chat.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition">
+
+                    <span class="text-lg">←</span>
+                    Back to Chat
+
+                </a>
+
+            </div>
+
+            <!-- Settings Navigation -->
+            <div class="flex-1 overflow-y-auto settings-scroll px-4">
+
+                <p class="text-xs font-bold uppercase tracking-widest text-slate-400 px-3 py-3">
+                    Settings
+                </p>
+
+                <nav class="space-y-1">
+
+                    <a href="#profile"
+                        class="settings-link active flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition">
+                        Profile
+                    </a>
+
+                    <a href="#appearance"
+                        class="settings-link flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition">
+                        Appearance
+                    </a>
+
+                    <a href="#chat-preferences"
+                        class="settings-link flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition">
+                        Chat Preferences
+                    </a>
+
+                    <a href="#notifications"
+                        class="settings-link flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition">
+                        Notifications
+                    </a>
+
+                    <a href="#security"
+                        class="settings-link flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition">
+                        Privacy & Security
+                    </a>
+
+                    <a href="#ai-preferences"
+                        class="settings-link flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition">
+                        AI Preferences
+                    </a>
+
+                    <a href="#accessibility"
+                        class="settings-link flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition">
+                        Accessibility
+                    </a>
+
+                    <a href="#data-management"
+                        class="settings-link flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition">
+                        Data Management
+                    </a>
+
+                    <a href="#language"
+                        class="settings-link flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition">
+                        Language & Region
+                    </a>
+
+                    <a href="#account"
+                        class="settings-link flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition">
+                        Account
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <!-- Sidebar Bottom -->
+            <div class="p-4 border-t border-slate-200 dark:border-white/10">
+
+                <button id="logout"
+                    class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 transition">
+
+                    Log out
+
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- Mobile Overlay -->
+        <div id="sidebarOverlay" class="fixed inset-0 z-30 bg-black/40 hidden md:hidden">
+        </div>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col min-w-0">
+
+            <!-- Header -->
+            <header
+                class="h-16 shrink-0 flex items-center justify-between px-4 sm:px-8 border-b border-slate-200 dark:border-white/10 bg-white dark:bg-[#0b1020]">
+
+                <div class="flex items-center gap-3">
+
+                    <button id="openSidebar"
+                        class="md:hidden w-10 h-10 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-xl">
+                        ☰
+                    </button>
+
+                    <div>
+                        <h1 class="font-bold text-base">
+                            Settings
+                        </h1>
+
+                        <p class="text-xs text-slate-400">
+                            Manage your account and preferences
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="flex items-center gap-3">
+
+                    <button id="themeToggle" aria-label="Switch color theme"
+                        class="w-10 h-10 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 flex items-center justify-center transition">
+
+                        <span id="themeIcon">☾</span>
+
+                    </button>
+
+                    <div id="userAvatar"
+                        class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">
+                        U
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Settings Content -->
+            <div id="settingsContent" class="flex-1 overflow-y-auto settings-scroll px-4 sm:px-8 py-8">
+
+                <div class="max-w-4xl mx-auto">
+
+                    <!-- Page Introduction -->
+                    <div class="mb-10">
+
+                        <h2 class="text-3xl font-extrabold tracking-tight">
+                            Your Settings
+                        </h2>
+
+                        <p class="text-slate-500 dark:text-slate-400 mt-2">
+                            Customize FlexaBot to make your experience more comfortable.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Profile -->
+                    <section id="profile" class="settings-section mb-10">
+
+                        <div class="mb-5">
+                            <h3 class="text-lg font-bold">Profile</h3>
+                            <p class="text-sm text-slate-400 mt-1">
+                                Manage your personal information.
+                            </p>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-[#151c30] border border-slate-200 dark:border-white/10 rounded-2xl p-6">
+
+                            <div class="flex items-center gap-4 mb-7">
+
+                                <div id="profileAvatar"
+                                    class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-2xl font-bold">
+                                    U
+                                </div>
+
+                                <div>
+                                    <p class="font-semibold" id="profileDisplayName">
+                                        Your Profile
+                                    </p>
+
+                                    <p class="text-xs text-slate-400 mt-1">
+                                        Profile information
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <form id="profileForm" class="space-y-5">
+
+                                <div>
+                                    <label for="fullName" class="block text-sm font-semibold mb-2">
+                                        Full Name
+                                    </label>
+
+                                    <input type="text" id="fullName" placeholder="Enter your name"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1020] outline-none focus:border-indigo-500 text-sm">
+                                </div>
+
+                                <div>
+                                    <label for="email" class="block text-sm font-semibold mb-2">
+                                        Email Address
+                                    </label>
+
+                                    <input type="email" id="email" placeholder="Enter your email"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1020] outline-none focus:border-indigo-500 text-sm">
+                                </div>
+
+                                <button type="submit"
+                                    class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
+                                    Save Profile
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Appearance -->
+                    <section id="appearance" class="settings-section mb-10">
+
+                        <div class="mb-5">
+                            <h3 class="text-lg font-bold">Appearance</h3>
+                            <p class="text-sm text-slate-400 mt-1">
+                                Personalize how FlexaBot looks.
+                            </p>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-[#151c30] border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-6">
+
+                            <div>
+                                <label class="block text-sm font-semibold mb-3">
+                                    Color Theme
+                                </label>
+
+                                <select id="appearanceTheme"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1020] text-sm outline-none">
+
+                                    <option value="light">Light Mode</option>
+                                    <option value="dark">Dark Mode</option>
+                                    <option value="system">System Default</option>
+
+                                </select>
+                            </div>
+
+                            <div>
+                                <p class="text-sm font-semibold mb-3">
+                                    Accent Color
+                                </p>
+
+                                <div class="flex flex-wrap gap-3">
+
+                                    <button type="button" data-color="indigo"
+                                        class="accent-option w-9 h-9 rounded-full bg-indigo-600 ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-[#151c30]"
+                                        aria-label="Indigo accent"></button>
+
+                                    <button type="button" data-color="blue"
+                                        class="accent-option w-9 h-9 rounded-full bg-blue-600"
+                                        aria-label="Blue accent"></button>
+
+                                    <button type="button" data-color="purple"
+                                        class="accent-option w-9 h-9 rounded-full bg-purple-600"
+                                        aria-label="Purple accent"></button>
+
+                                    <button type="button" data-color="emerald"
+                                        class="accent-option w-9 h-9 rounded-full bg-emerald-600"
+                                        aria-label="Emerald accent"></button>
+
+                                    <button type="button" data-color="rose"
+                                        class="accent-option w-9 h-9 rounded-full bg-rose-600"
+                                        aria-label="Rose accent"></button>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Chat Preferences -->
+                    <section id="chat-preferences" class="settings-section mb-10">
+
+                        <div class="mb-5">
+                            <h3 class="text-lg font-bold">Chat Preferences</h3>
+                            <p class="text-sm text-slate-400 mt-1">
+                                Customize your conversation experience.
+                            </p>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-[#151c30] border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-6">
+
+                            <label class="flex items-center justify-between gap-4">
+
+                                <div>
+                                    <p class="text-sm font-semibold">
+                                        Enter to Send
+                                    </p>
+
+                                    <p class="text-xs text-slate-400 mt-1">
+                                        Press Enter to send messages.
+                                    </p>
+                                </div>
+
+                                <input type="checkbox" id="enterToSend" class="w-5 h-5 accent-indigo-600">
+                            </label>
+
+                            <div class="border-t border-slate-200 dark:border-white/10"></div>
+
+                            <label class="flex items-center justify-between gap-4">
+
+                                <div>
+                                    <p class="text-sm font-semibold">
+                                        Show Timestamps
+                                    </p>
+
+                                    <p class="text-xs text-slate-400 mt-1">
+                                        Display message timestamps.
+                                    </p>
+                                </div>
+
+                                <input type="checkbox" id="showTimestamps" class="w-5 h-5 accent-indigo-600" checked>
+                            </label>
+
+                            <div class="border-t border-slate-200 dark:border-white/10"></div>
+
+                            <label class="flex items-center justify-between gap-4">
+
+                                <div>
+                                    <p class="text-sm font-semibold">
+                                        Auto Scroll
+                                    </p>
+
+                                    <p class="text-xs text-slate-400 mt-1">
+                                        Automatically scroll to new messages.
+                                    </p>
+                                </div>
+
+                                <input type="checkbox" id="autoScroll" class="w-5 h-5 accent-indigo-600" checked>
+                            </label>
+
+                            <div class="border-t border-slate-200 dark:border-white/10"></div>
+
+                            <label class="flex items-center justify-between gap-4">
+
+                                <div>
+                                    <p class="text-sm font-semibold">
+                                        Confirm Before New Chat
+                                    </p>
+
+                                    <p class="text-xs text-slate-400 mt-1">
+                                        Ask before starting a new conversation.
+                                    </p>
+                                </div>
+
+                                <input type="checkbox" id="confirmNewChat" class="w-5 h-5 accent-indigo-600">
+                            </label>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Notifications -->
+                    <section id="notifications" class="settings-section mb-10">
+
+                        <div class="mb-5">
+                            <h3 class="text-lg font-bold">Notifications</h3>
+                            <p class="text-sm text-slate-400 mt-1">
+                                Control your notification preferences.
+                            </p>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-[#151c30] border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-6">
+
+                            <label class="flex items-center justify-between gap-4">
+
+                                <div>
+                                    <p class="text-sm font-semibold">
+                                        Email Notifications
+                                    </p>
+
+                                    <p class="text-xs text-slate-400 mt-1">
+                                        Receive important account updates.
+                                    </p>
+                                </div>
+
+                                <input type="checkbox" id="emailNotifications" class="w-5 h-5 accent-indigo-600"
+                                    checked>
+                            </label>
+
+                            <div class="border-t border-slate-200 dark:border-white/10"></div>
+
+                            <label class="flex items-center justify-between gap-4">
+
+                                <div>
+                                    <p class="text-sm font-semibold">
+                                        Product Updates
+                                    </p>
+
+                                    <p class="text-xs text-slate-400 mt-1">
+                                        Receive information about new features.
+                                    </p>
+                                </div>
+
+                                <input type="checkbox" id="productUpdates" class="w-5 h-5 accent-indigo-600">
+                            </label>
+
+                            <div class="border-t border-slate-200 dark:border-white/10"></div>
+
+                            <label class="flex items-center justify-between gap-4">
+
+                                <div>
+                                    <p class="text-sm font-semibold">
+                                        Announcements
+                                    </p>
+
+                                    <p class="text-xs text-slate-400 mt-1">
+                                        Receive important FlexaBot announcements.
+                                    </p>
+                                </div>
+
+                                <input type="checkbox" id="announcements" class="w-5 h-5 accent-indigo-600" checked>
+                            </label>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Privacy and Security -->
+                    <section id="security" class="settings-section mb-10">
+
+                        <div class="mb-5">
+                            <h3 class="text-lg font-bold">Privacy & Security</h3>
+                            <p class="text-sm text-slate-400 mt-1">
+                                Manage your privacy and account security.
+                            </p>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-[#151c30] border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-6">
+
+                            <div>
+                                <p class="text-sm font-semibold">
+                                    Password Management
+                                </p>
+
+                                <p class="text-xs text-slate-400 mt-1 mb-3">
+                                    Keep your account secure with a strong password.
+                                </p>
+
+                                <button id="changePassword"
+                                    class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 hover:border-indigo-500 text-sm font-semibold transition">
+                                    Change Password
+                                </button>
+                            </div>
+
+                            <div class="border-t border-slate-200 dark:border-white/10"></div>
+
+                            <label class="flex items-center justify-between gap-4">
+
+                                <div>
+                                    <p class="text-sm font-semibold">
+                                        Chat Privacy
+                                    </p>
+
+                                    <p class="text-xs text-slate-400 mt-1">
+                                        Allow chat history to be saved locally.
+                                    </p>
+                                </div>
+
+                                <input type="checkbox" id="saveHistory" class="w-5 h-5 accent-indigo-600" checked>
+                            </label>
+
+                            <div class="border-t border-slate-200 dark:border-white/10"></div>
+
+                            <div>
+                                <p class="text-sm font-semibold">
+                                    Active Sessions
+                                </p>
+
+                                <p class="text-xs text-slate-400 mt-1">
+                                    Session management will be available after backend integration.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- AI Preferences -->
+                    <section id="ai-preferences" class="settings-section mb-10">
+
+                        <div class="mb-5">
+                            <h3 class="text-lg font-bold">AI Preferences</h3>
+                            <p class="text-sm text-slate-400 mt-1">
+                                Customize how FlexaBot responds to you.
+                            </p>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-[#151c30] border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-6">
+
+                            <div>
+                                <label for="responseLength" class="block text-sm font-semibold mb-2">
+                                    Response Length
+                                </label>
+
+                                <select id="responseLength"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1020] text-sm outline-none">
+
+                                    <option value="concise">Concise</option>
+                                    <option value="balanced" selected>Balanced</option>
+                                    <option value="detailed">Detailed</option>
+
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="responseStyle" class="block text-sm font-semibold mb-2">
+                                    Response Style
+                                </label>
+
+                                <select id="responseStyle"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1020] text-sm outline-none">
+
+                                    <option value="friendly">Friendly</option>
+                                    <option value="professional">Professional</option>
+                                    <option value="casual">Casual</option>
+                                    <option value="academic">Academic</option>
+
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="customInstructions" class="block text-sm font-semibold mb-2">
+                                    Custom Instructions
+                                </label>
+
+                                <textarea id="customInstructions" rows="4" maxlength="1000"
+                                    placeholder="Tell FlexaBot how you would like it to respond..."
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1020] text-sm outline-none focus:border-indigo-500 resize-y"></textarea>
+
+                                <p class="text-xs text-slate-400 mt-2">
+                                    Maximum 1000 characters.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Accessibility -->
+                    <section id="accessibility" class="settings-section mb-10">
+
+                        <div class="mb-5">
+                            <h3 class="text-lg font-bold">Accessibility</h3>
+                            <p class="text-sm text-slate-400 mt-1">
+                                Make FlexaBot more comfortable to use.
+                            </p>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-[#151c30] border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-6">
+
+                            <div>
+                                <label for="fontSize" class="block text-sm font-semibold mb-2">
+                                    Interface Font Size
+                                </label>
+
+                                <select id="fontSize"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1020] text-sm outline-none">
+
+                                    <option value="small">Small</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="large">Large</option>
+
+                                </select>
+                            </div>
+
+                            <div class="border-t border-slate-200 dark:border-white/10"></div>
+
+                            <label class="flex items-center justify-between gap-4">
+
+                                <div>
+                                    <p class="text-sm font-semibold">
+                                        Reduce Animations
+                                    </p>
+
+                                    <p class="text-xs text-slate-400 mt-1">
+                                        Minimize interface animations.
+                                    </p>
+                                </div>
+
+                                <input type="checkbox" id="reduceAnimations" class="w-5 h-5 accent-indigo-600">
+                            </label>
+
+                            <div class="border-t border-slate-200 dark:border-white/10"></div>
+
+                            <label class="flex items-center justify-between gap-4">
+
+                                <div>
+                                    <p class="text-sm font-semibold">
+                                        High Contrast
+                                    </p>
+
+                                    <p class="text-xs text-slate-400 mt-1">
+                                        Increase visual contrast.
+                                    </p>
+                                </div>
+
+                                <input type="checkbox" id="highContrast" class="w-5 h-5 accent-indigo-600">
+                            </label>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Data Management -->
+                    <section id="data-management" class="settings-section mb-10">
+
+                        <div class="mb-5">
+                            <h3 class="text-lg font-bold">Data Management</h3>
+                            <p class="text-sm text-slate-400 mt-1">
+                                Manage your personal data.
+                            </p>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-[#151c30] border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-6">
+
+                            <div>
+                                <p class="text-sm font-semibold">
+                                    Export Your Data
+                                </p>
+
+                                <p class="text-xs text-slate-400 mt-1 mb-3">
+                                    Download your available FlexaBot preferences.
+                                </p>
+
+                                <button id="exportData"
+                                    class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 hover:border-indigo-500 text-sm font-semibold transition">
+                                    Export Data
+                                </button>
+                            </div>
+
+                            <div class="border-t border-slate-200 dark:border-white/10"></div>
+
+                            <div>
+                                <p class="text-sm font-semibold">
+                                    Clear Chat History
+                                </p>
+
+                                <p class="text-xs text-slate-400 mt-1 mb-3">
+                                    Remove locally saved conversation data.
+                                </p>
+
+                                <button id="clearHistory"
+                                    class="px-4 py-2.5 rounded-xl border border-red-200 dark:border-red-500/30 text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 text-sm font-semibold transition">
+                                    Clear History
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Language and Region -->
+                    <section id="language" class="settings-section mb-10">
+
+                        <div class="mb-5">
+                            <h3 class="text-lg font-bold">Language & Region</h3>
+                            <p class="text-sm text-slate-400 mt-1">
+                                Choose your preferred language and region.
+                            </p>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-[#151c30] border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-6">
+
+                            <div>
+                                <label for="languageSelect" class="block text-sm font-semibold mb-2">
+                                    Preferred Language
+                                </label>
+
+                                <select id="languageSelect"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1020] text-sm outline-none">
+
+                                    <option value="en">English</option>
+                                    <option value="ne">Nepali</option>
+                                    <option value="hi">Hindi</option>
+                                    <option value="ma">मैथिली</option>
+                                    <option value="es">Spanish</option>
+                                    <option value="fr">French</option>
+                                    <option value="zh">Chinese</option>
+
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="regionSelect" class="block text-sm font-semibold mb-2">
+                                    Region
+                                </label>
+
+                                <select id="regionSelect"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0b1020] text-sm outline-none">
+
+                                    <option value="NP">Nepal</option>
+                                    <option value="IN">India</option>
+                                    <option value="US">United States</option>
+                                    <option value="GB">United Kingdom</option>
+                                    <option value="FR">France</option>
+                                    <option value="CN">China</option>
+                                    <option value="ES">Spain</option>
+                                    <option value="DE">Germany</option>
+                                    <option value="JP">Japan</option>
+                                    <option value="BR">Brazil</option>
+
+                                </select>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Account -->
+                    <section id="account" class="settings-section mb-10">
+
+                        <div class="mb-5">
+                            <h3 class="text-lg font-bold">Account</h3>
+                            <p class="text-sm text-slate-400 mt-1">
+                                Manage your FlexaBot account.
+                            </p>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-[#151c30] border border-slate-200 dark:border-white/10 rounded-2xl p-6 space-y-6">
+
+                            <div>
+                                <p class="text-sm font-semibold">
+                                    Account Status
+                                </p>
+
+                                <p class="text-xs text-emerald-500 mt-1">
+                                    Active
+                                </p>
+                            </div>
+
+                            <div class="border-t border-slate-200 dark:border-white/10"></div>
+
+                            <div>
+                                <p class="text-sm font-semibold">
+                                    Application
+                                </p>
+
+                                <p class="text-xs text-slate-400 mt-1">
+                                    FlexaBot
+                                </p>
+
+                                <p class="text-xs text-slate-400 mt-1">
+                                    Version 1.0.0
+                                </p>
+                            </div>
+
+                            <div class="border-t border-slate-200 dark:border-white/10"></div>
+
+                            <div>
+                                <p class="text-sm font-semibold text-red-500">
+                                    Delete Account
+                                </p>
+
+                                <p class="text-xs text-slate-400 mt-1 mb-3">
+                                    Permanently deleting your account will require server-side processing.
+                                </p>
+
+                                <button id="deleteAccount"
+                                    class="px-4 py-2.5 rounded-xl border border-red-200 dark:border-red-500/30 text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 text-sm font-semibold transition">
+                                    Delete Account
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Save Preferences -->
+                    <div
+                        class="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 dark:border-white/10 pt-6 pb-10">
+
+                        <p id="saveStatus" class="text-sm text-slate-400">
+                            Your preferences are saved locally.
+                        </p>
+
+                        <button id="saveSettings"
+                            class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-lg shadow-indigo-600/20 transition">
+                            Save All Changes
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        // Theme Management
+
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const appearanceTheme = document.getElementById('appearanceTheme');
+
+        function updateThemeIcon() {
+
+            const isDark = document.documentElement.classList.contains('dark');
+
+            themeIcon.textContent = isDark ? '☀' : '☾';
+
+        }
+
+        function applyTheme(theme) {
+
+            const isDark = theme === 'dark' ||
+                (theme === 'system' &&
+                    window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+            document.documentElement.classList.toggle('dark', isDark);
+
+            localStorage.setItem('flexabot-theme', isDark ? 'dark' : 'light');
+
+            localStorage.setItem('flexabot-theme-preference', theme);
+
+            updateThemeIcon();
+
+        }
+
+        const savedThemePreference =
+            localStorage.getItem('flexabot-theme-preference') ||
+            localStorage.getItem('flexabot-theme') ||
+            'light';
+
+        appearanceTheme.value = savedThemePreference;
+
+        applyTheme(savedThemePreference);
+
+        themeToggle.addEventListener('click', () => {
+
+            const isDark = document.documentElement.classList.toggle('dark');
+
+            const newTheme = isDark ? 'dark' : 'light';
+
+            localStorage.setItem('flexabot-theme', newTheme);
+
+            localStorage.setItem('flexabot-theme-preference', newTheme);
+
+            appearanceTheme.value = newTheme;
+
+            updateThemeIcon();
+
+        });
+
+        appearanceTheme.addEventListener('change', () => {
+
+            applyTheme(appearanceTheme.value);
+
+        });
+
+        window.matchMedia('(prefers-color-scheme: dark)')
+            .addEventListener('change', () => {
+
+                if (appearanceTheme.value === 'system') {
+                    applyTheme('system');
+                }
+
+            });
+
+
+        // Mobile Sidebar
+
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        function closeSidebar() {
+
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+
+        }
+
+        document.getElementById('openSidebar').addEventListener('click', () => {
+
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+
+        });
+
+        document.getElementById('closeSidebar').addEventListener('click', closeSidebar);
+
+        overlay.addEventListener('click', closeSidebar);
+
+
+        // Settings Navigation
+
+        const settingsLinks = document.querySelectorAll('.settings-link');
+        const settingsContent = document.getElementById('settingsContent');
+
+        const settingsSections = document.querySelectorAll('.settings-section');
+
+        function setActiveLink(sectionId) {
+
+            settingsLinks.forEach(link => {
+
+                const isActive = link.getAttribute('href') === `#${sectionId}`;
+
+                link.classList.toggle('active', isActive);
+
+            });
+
+        }
+
+        // Handle navigation clicks
+
+        settingsLinks.forEach(link => {
+
+            link.addEventListener('click', event => {
+
+                event.preventDefault();
+
+                const targetId = link.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+
+                if (!targetSection) return;
+
+                targetSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+
+                history.replaceState(null, '', `#${targetId}`);
+
+                setActiveLink(targetId);
+
+                closeSidebar();
+
+            });
+
+        });
+
+        // Automatically update navigation while scrolling
+
+        const sectionObserver = new IntersectionObserver(entries => {
+
+            const visibleSections = entries
+                .filter(entry => entry.isIntersecting)
+                .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+            if (visibleSections.length > 0) {
+
+                setActiveLink(visibleSections[0].target.id);
+
+            }
+
+        }, {
+            root: settingsContent,
+            rootMargin: '-10% 0px -70% 0px',
+            threshold: [0, 0.1, 0.25, 0.5]
+        });
+
+        settingsSections.forEach(section => {
+
+            sectionObserver.observe(section);
+
+        });
+
+
+        // Profile Management
+
+        const fullName = document.getElementById('fullName');
+        const email = document.getElementById('email');
+
+        function loadProfile() {
+
+            const profile = JSON.parse(
+                localStorage.getItem('flexabot-profile') || '{}'
+            );
+
+            fullName.value = profile.name || '';
+            email.value = profile.email || '';
+
+            updateProfileDisplay();
+
+        }
+
+        function updateProfileDisplay() {
+
+            const name = fullName.value.trim() || 'Your Profile';
+
+            document.getElementById('profileDisplayName').textContent = name;
+
+            const initial = name.charAt(0).toUpperCase();
+
+            document.getElementById('profileAvatar').textContent = initial;
+            document.getElementById('userAvatar').textContent = initial;
+
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', event => {
+
+            event.preventDefault();
+
+            saveProfile();
+
+        });
+
+        function saveProfile() {
+
+            const profile = {
+                name: fullName.value.trim(),
+                email: email.value.trim()
+            };
+
+            localStorage.setItem('flexabot-profile', JSON.stringify(profile));
+
+            updateProfileDisplay();
+
+            showStatus('Profile saved successfully.');
+
+        }
+
+        loadProfile();
+
+
+        // Accent Color
+
+        const accentColors = {
+            indigo: '#4f46e5',
+            blue: '#2563eb',
+            purple: '#9333ea',
+            emerald: '#059669',
+            rose: '#e11d48'
+        };
+
+        function applyAccentColor(color) {
+
+            if (!accentColors[color]) return;
+
+            document.documentElement.style.setProperty(
+                '--accent-color',
+                accentColors[color]
+            );
+
+            document.querySelectorAll('.accent-option').forEach(button => {
+
+                button.classList.remove(
+                    'ring-2',
+                    'ring-offset-2',
+                    'ring-indigo-500'
+                );
+
+                if (button.dataset.color === color) {
+
+                    button.classList.add(
+                        'ring-2',
+                        'ring-offset-2',
+                        'ring-indigo-500'
+                    );
+
+                }
+
+            });
+
+            localStorage.setItem('flexabot-accent', color);
+
+        }
+
+        document.querySelectorAll('.accent-option').forEach(button => {
+
+            button.addEventListener('click', () => {
+
+                applyAccentColor(button.dataset.color);
+
+            });
+
+        });
+
+        applyAccentColor(
+            localStorage.getItem('flexabot-accent') || 'indigo'
+        );
+
+
+        // Preference Elements
+
+        const preferenceIds = [
+
+            'enterToSend',
+            'showTimestamps',
+            'autoScroll',
+            'confirmNewChat',
+            'emailNotifications',
+            'productUpdates',
+            'announcements',
+            'saveHistory',
+            'responseLength',
+            'responseStyle',
+            'customInstructions',
+            'fontSize',
+            'reduceAnimations',
+            'highContrast',
+            'languageSelect',
+            'regionSelect'
+
+        ];
+
+        function loadPreferences() {
+
+            const preferences = JSON.parse(
+                localStorage.getItem('flexabot-settings') || '{}'
+            );
+
+            preferenceIds.forEach(id => {
+
+                const element = document.getElementById(id);
+
+                if (!element || preferences[id] === undefined) return;
+
+                if (element.type === 'checkbox') {
+
+                    element.checked = preferences[id];
+
+                } else {
+
+                    element.value = preferences[id];
+
+                }
+
+            });
+
+            applyAccessibility();
+
+        }
+
+        function savePreferences() {
+
+            const preferences = {};
+
+            preferenceIds.forEach(id => {
+
+                const element = document.getElementById(id);
+
+                if (!element) return;
+
+                preferences[id] = element.type === 'checkbox'
+                    ? element.checked
+                    : element.value;
+
+            });
+
+            localStorage.setItem(
+                'flexabot-settings',
+                JSON.stringify(preferences)
+            );
+
+            applyAccessibility();
+
+            showStatus('All preferences saved successfully.');
+
+        }
+
+        loadPreferences();
+
+
+        // Accessibility
+
+        function applyAccessibility() {
+
+            const fontSize = document.getElementById('fontSize').value;
+
+            const sizes = {
+                small: '14px',
+                medium: '16px',
+                large: '18px'
+            };
+
+            document.body.style.fontSize = sizes[fontSize] || '16px';
+
+            document.documentElement.classList.toggle(
+                'reduce-motion',
+                document.getElementById('reduceAnimations').checked
+            );
+
+            document.documentElement.classList.toggle(
+                'high-contrast',
+                document.getElementById('highContrast').checked
+            );
+
+        }
+
+        document.getElementById('fontSize').addEventListener('change', applyAccessibility);
+
+        document.getElementById('reduceAnimations').addEventListener('change', applyAccessibility);
+
+        document.getElementById('highContrast').addEventListener('change', applyAccessibility);
+
+
+        // Save All Settings
+
+        document.getElementById('saveSettings').addEventListener('click', () => {
+
+            saveProfile();
+            savePreferences();
+
+            showStatus('All changes saved successfully.');
+
+        });
+
+
+        // Status Message
+
+        function showStatus(message) {
+
+            const status = document.getElementById('saveStatus');
+
+            status.textContent = message;
+
+            status.classList.add('text-emerald-500');
+
+            setTimeout(() => {
+
+                status.textContent = 'Your preferences are saved locally.';
+
+                status.classList.remove('text-emerald-500');
+
+            }, 3000);
+
+        }
+
+
+        // Password Management
+
+        document.getElementById('changePassword').addEventListener('click', () => {
+
+            alert(
+                'Password management will be available after backend authentication is implemented.'
+            );
+
+        });
+
+
+        // Export Data
+
+        document.getElementById('exportData').addEventListener('click', () => {
+
+            const data = {
+
+                profile: JSON.parse(
+                    localStorage.getItem('flexabot-profile') || '{}'
+                ),
+
+                settings: JSON.parse(
+                    localStorage.getItem('flexabot-settings') || '{}'
+                ),
+
+                theme: localStorage.getItem('flexabot-theme'),
+
+                accent: localStorage.getItem('flexabot-accent'),
+
+                exportedAt: new Date().toISOString()
+
+            };
+
+            const blob = new Blob(
+                [JSON.stringify(data, null, 4)],
+                { type: 'application/json' }
+            );
+
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+
+            link.href = url;
+            link.download = 'flexabot-data.json';
+
+            link.click();
+
+            URL.revokeObjectURL(url);
+
+            showStatus('Your available data has been exported.');
+
+        });
+
+
+        // Clear Chat History
+
+        document.getElementById('clearHistory').addEventListener('click', () => {
+
+            const confirmed = confirm(
+                'Are you sure you want to clear your saved chat history?'
+            );
+
+            if (!confirmed) return;
+
+            localStorage.removeItem('flexabot-conversations');
+
+            showStatus('Saved conversation data cleared.');
+
+        });
+
+
+        // Delete Account
+
+        document.getElementById('deleteAccount').addEventListener('click', () => {
+
+            alert(
+                'Account deletion will be implemented after backend integration.'
+            );
+
+        });
+
+
+        // Verify active session with backend & hydrate profile fields if empty
+        FlexaBot.auth.verifySession().then(user => {
+            if (!user) return;
+            if (!fullName.value.trim() && (user.name || user.username)) {
+                fullName.value = user.name || user.username;
+            }
+            if (!email.value.trim() && user.email) {
+                email.value = user.email;
+            }
+            updateProfileDisplay();
+        });
+
+        // Logout
+
+        document.getElementById('logout').addEventListener('click', () => {
+
+            FlexaBot.auth.logout();
+
+        });
+
+    </script>
+
+</body>
+
+</html>

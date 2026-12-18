@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Log in to your FlexaBot account and continue your AI conversations.">
+
+    <title>Login | FlexaBot</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#6366f1',
+                            purple: '#8b5cf6'
+                        }
+                    }
+                }
+            }
+        };
+
+        // Apply saved theme
+        const savedTheme = localStorage.getItem('flexabot-theme');
+
+        if (
+            savedTheme === 'dark' ||
+            (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        ) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0b1020] dark:text-white font-sans transition-colors duration-300">
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-[#0b1020]/90 backdrop-blur-xl">
+
+        <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between">
+
+            <!-- FlexaBot Logo -->
+            <a href="index.html" class="flex items-center gap-3">
+
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/20">
+                    F
+                </div>
+
+                <span class="text-2xl font-extrabold tracking-tight">
+                    Flexa<span class="gradient-text">Bot</span>
+                </span>
+
+            </a>
+
+            <!-- Navigation Actions -->
+            <div class="flex items-center gap-4">
+
+                <button
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Switch color theme"
+                    title="Switch color theme"
+                    class="w-10 h-10 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center transition"
+                >
+                    <span id="themeIcon">☾</span>
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- Login Section -->
+    <main class="min-h-[80vh] flex items-center justify-center px-5 py-12">
+
+        <div class="w-full max-w-md">
+
+            <!-- Heading -->
+            <div class="text-center mb-8">
+
+                <h1 class="text-3xl font-extrabold tracking-tight">
+                    Welcome back
+                </h1>
+
+                <p class="text-slate-500 dark:text-slate-400 mt-3">
+                    Log in to continue your conversations.
+                </p>
+
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="space-y-5">
+
+                <!-- Email -->
+                <div>
+
+                    <label for="email" class="block text-sm font-semibold mb-2">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#151c30] outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
+                    >
+
+                </div>
+
+                <!-- Password -->
+                <div>
+
+                    <div class="flex items-center justify-between mb-2">
+
+                        <label for="password" class="block text-sm font-semibold">
+                            Password
+                        </label>
+
+                        <button
+                            type="button"
+                            id="forgotPassword"
+                            class="text-sm font-semibold text-indigo-500 hover:text-purple-500 transition"
+                        >
+                            Forgot password?
+                        </button>
+
+                    </div>
+
+                    <div class="relative">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                            class="w-full px-4 py-3 pr-16 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#151c30] outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-500 hover:text-indigo-500 transition"
+                            aria-label="Show password"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Remember Me -->
+                <div class="flex items-center">
+
+                    <input
+                        type="checkbox"
+                        id="rememberMe"
+                        name="rememberMe"
+                        class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                    >
+
+                    <label for="rememberMe" class="ml-2 text-sm text-slate-600 dark:text-slate-400">
+                        Remember me
+                    </label>
+
+                </div>
+
+                <!-- Message -->
+                <p id="message" class="text-sm" role="alert" aria-live="polite"></p>
+
+                <!-- Login Button -->
+                <button
+                    type="submit"
+                    class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition shadow-lg shadow-indigo-600/20"
+                >
+                    Log In
+                </button>
+
+            </form>
+
+            <!-- Register Link -->
+            <p class="text-center text-sm text-slate-500 dark:text-slate-400 mt-7">
+
+                Don't have an account?
+
+                <a href="register.html" class="text-indigo-500 font-semibold hover:text-purple-500 transition">
+                    Create Account
+                </a>
+
+            </p>
+
+            <!-- Footer -->
+            <p class="text-center text-xs text-slate-400 mt-10">
+                © 2026 FlexaBot. All rights reserved.
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Shared Utilities -->
+    <script src="script.js"></script>
+
+    <!-- JavaScript -->
+    <script>
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+
+        function updateThemeIcon() {
+
+            const isDark = document.documentElement.classList.contains('dark');
+
+            themeIcon.textContent = isDark ? '☀' : '☾';
+
+        }
+
+        updateThemeIcon();
+
+        themeToggle.addEventListener('click', () => {
+
+            const isDark = document.documentElement.classList.toggle('dark');
+
+            localStorage.setItem(
+                'flexabot-theme',
+                isDark ? 'dark' : 'light'
+            );
+
+            updateThemeIcon();
+
+        });
+
+
+        // Show / Hide Password
+        const passwordInput = document.getElementById('password');
+        const togglePassword = document.getElementById('togglePassword');
+
+        togglePassword.addEventListener('click', () => {
+
+            const isPassword = passwordInput.type === 'password';
+
+            passwordInput.type = isPassword ? 'text' : 'password';
+
+            togglePassword.textContent = isPassword ? 'Hide' : 'Show';
+
+            togglePassword.setAttribute(
+                'aria-label',
+                isPassword ? 'Hide password' : 'Show password'
+            );
+
+        });
+
+
+        // Forgot Password
+        document.getElementById('forgotPassword').addEventListener('click', () => {
+
+            alert('Password recovery will be available soon.');
+
+        });
+
+
+        // Login Form Submission
+        const loginForm = document.getElementById('loginForm');
+        const message = document.getElementById('message');
+        const submitButton = loginForm.querySelector('button[type="submit"]');
+
+        loginForm.addEventListener('submit', async function (event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById('email').value.trim();
+            const password = passwordInput.value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            message.className = 'text-sm text-red-500';
+
+            if (!email || !password) {
+
+                message.textContent = 'Please enter your email and password.';
+                return;
+
+            }
+
+            submitButton.disabled = true;
+            submitButton.textContent = 'Logging In...';
+            message.textContent = '';
+
+            try {
+                const { ok, data } = await FlexaBot.api.request('/auth/login', {
+                    method: 'POST',
+                    body: { email, password, rememberMe }
+                });
+
+                if (!ok) {
+                    message.className = 'text-sm text-red-500';
+                    message.textContent =
+                        (data && (data.message || (data.error && data.error.message))) ||
+                        'Invalid email or password.';
+                    return;
+                }
+
+                FlexaBot.auth.setSession(data.token, data.user, rememberMe);
+
+                message.className = 'text-sm text-green-500';
+                message.textContent = 'Login successful! Redirecting...';
+
+                setTimeout(() => {
+                    window.location.replace('chat.html');
+                }, 400);
+            } catch (error) {
+                message.className = 'text-sm text-red-500';
+                message.textContent = 'Unable to connect to the server. Please make sure the backend is running.';
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Log In';
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

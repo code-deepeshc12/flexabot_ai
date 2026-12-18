@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chat with FlexaBot, your everyday AI assistant.">
+
+    <title>Chat | FlexaBot</title>
+
+    <!-- Authentication Guard -->
+    <script src="script.js"></script>
+    <script>
+        if (!FlexaBot.auth.requireLogin()) {
+            // Redirecting to login.html
+        }
+
+        if (localStorage.getItem('flexabot-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .chat-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+
+        textarea {
+            resize: none;
+        }
+    </style>
+</head>
+
+<body class="h-screen overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#0b1020] dark:text-white transition-colors duration-300">
+
+    <div class="flex h-screen">
+
+        <!-- Sidebar -->
+        <aside id="sidebar"
+            class="fixed inset-y-0 left-0 z-40 w-72 bg-white dark:bg-[#101729] border-r border-slate-200 dark:border-white/10 flex flex-col transition-transform duration-300 -translate-x-full md:translate-x-0 md:static">
+
+            <!-- Sidebar Header -->
+            <div class="h-20 px-5 flex items-center justify-between border-b border-slate-200 dark:border-white/10">
+
+                <a href="index.html" class="flex items-center gap-3">
+
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/20">
+                        F
+                    </div>
+
+                    <span class="text-xl font-extrabold tracking-tight">
+                        Flexa<span class="gradient-text">Bot</span>
+                    </span>
+
+                </a>
+
+                <button id="closeSidebar" class="md:hidden text-xl text-slate-500 hover:text-indigo-500">
+                    ×
+                </button>
+
+            </div>
+
+            <!-- New Chat -->
+            <div class="p-4">
+
+                <button id="newChat"
+                    class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition shadow-lg shadow-indigo-600/20">
+
+                    <span class="text-xl">+</span>
+                    New Chat
+
+                </button>
+
+            </div>
+
+            <!-- Chat History -->
+            <div class="flex-1 overflow-y-auto chat-scroll px-4">
+
+                <p class="text-xs font-bold uppercase tracking-widest text-slate-400 px-2 py-3">
+                    Recent conversations
+                </p>
+
+                <div id="chatHistory" class="space-y-1">
+
+                    <p id="emptyHistory" class="text-sm text-slate-400 px-3 py-4">
+                        No conversations yet.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Sidebar Bottom -->
+            <div class="p-4 border-t border-slate-200 dark:border-white/10 space-y-2">
+
+                <a href="settings.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition">
+
+                    <span class="text-lg">⚙</span>
+                    Settings
+
+                </a>
+
+                <button id="logout"
+                    class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 transition">
+
+                    <span class="text-lg">↪</span>
+                    Log out
+
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- Mobile Overlay -->
+        <div id="sidebarOverlay" class="fixed inset-0 z-30 bg-black/40 hidden md:hidden"></div>
+
+        <!-- Main Chat Area -->
+        <main class="flex-1 flex flex-col min-w-0">
+
+            <!-- Top Navigation -->
+            <header class="h-16 flex items-center justify-between px-4 sm:px-6 border-b border-slate-200 dark:border-white/10 bg-white dark:bg-[#0b1020]">
+
+                <div class="flex items-center gap-3">
+
+                    <button id="openSidebar"
+                        class="md:hidden w-10 h-10 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-xl">
+                        ☰
+                    </button>
+
+                    <div>
+                        <h1 class="font-bold text-sm sm:text-base">
+                            New Conversation
+                        </h1>
+
+                        <p class="text-xs text-slate-400">
+                            Your AI assistant
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="flex items-center gap-3">
+
+                    <button id="themeToggle"
+                        aria-label="Switch color theme"
+                        class="w-10 h-10 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 flex items-center justify-center transition">
+
+                        <span id="themeIcon">☾</span>
+
+                    </button>
+
+                    <div id="userAvatar" class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">
+                        U
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Chat Messages -->
+            <section id="chatMessages" class="flex-1 overflow-y-auto chat-scroll px-4 sm:px-8 py-8">
+
+                <!-- Welcome Screen -->
+                <div id="welcomeScreen" class="min-h-full flex flex-col items-center justify-center text-center max-w-3xl mx-auto">
+
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold shadow-xl shadow-indigo-500/20">
+                        F
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-7">
+                        Hello! Welcome to <span class="gradient-text">FlexaBot</span>
+                    </h2>
+
+                    <p class="text-slate-500 dark:text-slate-400 mt-4 leading-7 max-w-lg">
+                        Your AI assistant is ready to help you learn, research, write code, explore ideas and solve problems.
+                    </p>
+
+                    <!-- Suggested Prompts -->
+                    <div class="grid sm:grid-cols-2 gap-3 mt-10 w-full">
+
+                        <button class="suggestion text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#151c30] hover:border-indigo-400 transition">
+
+                            <p class="font-semibold text-sm">
+                                Learn something new
+                            </p>
+
+                            <p class="text-xs text-slate-400 mt-2">
+                                Explain a difficult topic simply.
+                            </p>
+
+                        </button>
+
+                        <button class="suggestion text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#151c30] hover:border-indigo-400 transition">
+
+                            <p class="font-semibold text-sm">
+                                Help with coding
+                            </p>
+
+                            <p class="text-xs text-slate-400 mt-2">
+                                Understand programming concepts.
+                            </p>
+
+                        </button>
+
+                        <button class="suggestion text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#151c30] hover:border-indigo-400 transition">
+
+                            <p class="font-semibold text-sm">
+                                Explore an idea
+                            </p>
+
+                            <p class="text-xs text-slate-400 mt-2">
+                                Brainstorm something creative.
+                            </p>
+
+                        </button>
+
+                        <button class="suggestion text-left p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#151c30] hover:border-indigo-400 transition">
+
+                            <p class="font-semibold text-sm">
+                                Research a topic
+                            </p>
+
+                            <p class="text-xs text-slate-400 mt-2">
+                                Discover useful information.
+                            </p>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Message Input -->
+            <footer class="px-4 sm:px-8 pb-5 pt-3">
+
+                <div class="max-w-3xl mx-auto">
+
+                    <form id="messageForm"
+                        class="flex items-end gap-3 p-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#151c30] shadow-lg shadow-slate-200/30 dark:shadow-black/20">
+
+                        <textarea
+                            id="messageInput"
+                            rows="1"
+                            placeholder="Message FlexaBot..."
+                            aria-label="Write your message"
+                            class="flex-1 max-h-40 bg-transparent outline-none px-2 py-2 text-sm placeholder:text-slate-400"
+                        ></textarea>
+
+                        <button type="submit"
+                            class="w-11 h-11 shrink-0 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xl flex items-center justify-center transition">
+
+                            ↑
+
+                        </button>
+
+                    </form>
+
+                    <p class="text-center text-xs text-slate-400 mt-3">
+                        FlexaBot can make mistakes. Verify important information.
+                    </p>
+
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+
+        function updateThemeIcon() {
+            const isDark = document.documentElement.classList.contains('dark');
+            themeIcon.textContent = isDark ? '☀' : '☾';
+        }
+
+        updateThemeIcon();
+
+        themeToggle.addEventListener('click', () => {
+
+            const isDark = document.documentElement.classList.toggle('dark');
+
+            localStorage.setItem(
+                'flexabot-theme',
+                isDark ? 'dark' : 'light'
+            );
+
+            updateThemeIcon();
+
+        });
+
+
+        // Sidebar Controls
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        function closeSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        }
+
+        document.getElementById('openSidebar').addEventListener('click', () => {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+        });
+
+        document.getElementById('closeSidebar').addEventListener('click', closeSidebar);
+
+        overlay.addEventListener('click', closeSidebar);
+
+
+        // Chat Interface
+        const messageForm = document.getElementById('messageForm');
+        const messageInput = document.getElementById('messageInput');
+        const chatMessages = document.getElementById('chatMessages');
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const chatHistory = document.getElementById('chatHistory');
+        const emptyHistory = document.getElementById('emptyHistory');
+
+        let conversations = [];
+        let activeConversation = null;
+
+        function createConversation() {
+
+            const conversation = {
+                id: Date.now(),
+                title: 'New conversation',
+                messages: []
+            };
+
+            conversations.unshift(conversation);
+            activeConversation = conversation.id;
+
+            emptyHistory.classList.add('hidden');
+
+            renderHistory();
+            renderMessages();
+
+        }
+
+        function renderHistory() {
+
+            chatHistory.innerHTML = '';
+
+            conversations.forEach(conversation => {
+
+                const button = document.createElement('button');
+
+                button.type = 'button';
+
+                button.className =
+                    'w-full text-left px-3 py-3 rounded-xl text-sm truncate transition ' +
+                    (conversation.id === activeConversation
+                        ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5');
+
+                button.textContent = conversation.title;
+
+                button.addEventListener('click', () => {
+
+                    activeConversation = conversation.id;
+
+                    renderHistory();
+                    renderMessages();
+
+                    closeSidebar();
+
+                });
+
+                chatHistory.appendChild(button);
+
+            });
+
+        }
+
+        function renderMessages() {
+
+            const conversation = conversations.find(
+                item => item.id === activeConversation
+            );
+
+            chatMessages.innerHTML = '';
+
+            if (!conversation || conversation.messages.length === 0) {
+
+                chatMessages.appendChild(welcomeScreen);
+
+                welcomeScreen.classList.remove('hidden');
+
+                return;
+
+            }
+
+            conversation.messages.forEach(message => {
+
+                const row = document.createElement('div');
+
+                row.className = 'max-w-3xl mx-auto mb-6 flex ' +
+                    (message.role === 'user' ? 'justify-end' : 'justify-start');
+
+                const bubble = document.createElement('div');
+
+                bubble.className = message.role === 'user'
+                    ? 'max-w-[85%] rounded-2xl rounded-br-sm bg-indigo-600 text-white px-5 py-3 text-sm leading-7 whitespace-pre-wrap'
+                    : 'max-w-[85%] rounded-2xl rounded-bl-sm bg-white dark:bg-[#151c30] border border-slate-200 dark:border-white/10 px-5 py-3 text-sm leading-7 whitespace-pre-wrap';
+
+                bubble.textContent = message.content;
+
+                row.appendChild(bubble);
+                chatMessages.appendChild(row);
+
+            });
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        }
+
+
+        // Send Message
+        function sendMessage(text) {
+
+            const content = text.trim();
+
+            if (!content) return;
+
+            if (!activeConversation) {
+                createConversation();
+            }
+
+            const conversation = conversations.find(
+                item => item.id === activeConversation
+            );
+
+            conversation.messages.push({
+                role: 'user',
+                content: content
+            });
+
+            if (conversation.messages.length === 1) {
+                conversation.title = content.slice(0, 30);
+            }
+
+            conversation.messages.push({
+                role: 'assistant',
+                content: 'The AI service is not connected yet. We will connect the FlexaBot AI API in a later development step.'
+            });
+
+            renderHistory();
+            renderMessages();
+
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+
+        }
+
+        messageForm.addEventListener('submit', event => {
+
+            event.preventDefault();
+
+            sendMessage(messageInput.value);
+
+        });
+
+
+        // Textarea Auto Height
+        messageInput.addEventListener('input', () => {
+
+            messageInput.style.height = 'auto';
+
+            messageInput.style.height =
+                Math.min(messageInput.scrollHeight, 160) + 'px';
+
+        });
+
+
+        // Enter to Send
+        messageInput.addEventListener('keydown', event => {
+
+            if (event.key === 'Enter' && !event.shiftKey) {
+
+                event.preventDefault();
+
+                messageForm.requestSubmit();
+
+            }
+
+        });
+
+
+        // Suggested Prompts
+        document.querySelectorAll('.suggestion').forEach(button => {
+
+            button.addEventListener('click', () => {
+
+                const title = button.querySelector('p').textContent;
+
+                messageInput.value = title;
+
+                messageForm.requestSubmit();
+
+            });
+
+        });
+
+
+        // New Chat
+        document.getElementById('newChat').addEventListener('click', () => {
+
+            createConversation();
+            closeSidebar();
+
+            messageInput.focus();
+
+        });
+
+
+        // Verify active session with backend & update user avatar
+        FlexaBot.auth.verifySession().then(user => {
+            if (!user) return;
+            const displayName = user.name || user.username || 'U';
+            const avatar = document.getElementById('userAvatar');
+            if (avatar) {
+                avatar.textContent = displayName.trim().charAt(0).toUpperCase() || 'U';
+                avatar.title = displayName;
+            }
+        });
+
+        // Logout
+        document.getElementById('logout').addEventListener('click', () => {
+            FlexaBot.auth.logout();
+        });
+
+    </script>
+
+</body>
+</html>

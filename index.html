@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FlexaBot is your AI assistant for learning, research, technology, creativity and everyday questions.">
+    <meta name="theme-color" content="#0b1020">
+    <title>FlexaBot - Your AI Assistant for Everything</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#6366f1',
+                            purple: '#8b5cf6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-glow {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(99,102,241,.16), transparent 35%),
+                radial-gradient(circle at 80% 60%, rgba(139,92,246,.13), transparent 35%);
+        }
+
+        .card-hover {
+            transition: transform .25s ease, border-color .25s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1020] dark:text-white transition-colors duration-300">
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-[#0b1020]/90 backdrop-blur-xl">
+        <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between">
+
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/20">
+                    F
+                </div>
+                <span class="text-2xl font-extrabold tracking-tight">
+                    Flexa<span class="gradient-text">Bot</span>
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-9 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#home" class="hover:text-indigo-500 transition">Home</a>
+                <a href="#features" class="hover:text-indigo-500 transition">Features</a>
+                <a href="#how-it-works" class="hover:text-indigo-500 transition">How it works</a>
+                <a href="#about" class="hover:text-indigo-500 transition">About</a>
+            </div>
+
+            <!-- Navigation Actions -->
+            <div class="flex items-center gap-3">
+
+                <button id="themeToggle" type="button" aria-label="Switch color theme"
+                    class="w-10 h-10 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center transition">
+                    <span id="themeIcon">☀</span>
+                </button>
+
+                <a href="login.html" class="hidden sm:block text-sm font-semibold hover:text-indigo-500 transition">
+                    Log in
+                </a>
+
+                <a href="register.html" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition shadow-lg shadow-indigo-600/20">
+                    Get Started
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+
+        <section id="home" class="relative overflow-hidden hero-glow">
+            <div class="max-w-7xl mx-auto px-5 lg:px-8 pt-24 pb-24 lg:pt-32 lg:pb-32">
+
+                <div class="max-w-4xl mx-auto text-center">
+
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-indigo-200 dark:border-indigo-400/20 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-semibold mb-8">
+                        <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                        Meet your everyday AI assistant
+                    </div>
+
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight">
+                        One AI.
+                        <span class="gradient-text">Endless</span>
+                        <br class="hidden sm:block">
+                        Possibilities.
+                    </h1>
+
+                    <p class="max-w-2xl mx-auto mt-7 text-base sm:text-lg leading-8 text-slate-600 dark:text-slate-400">
+                        Ask questions, explore ideas, learn new skills, solve problems and discover information.
+                        Everything starts with a conversation.
+                    </p>
+
+                    <!-- Homepage Promotional Section -->
+                    <div class="max-w-2xl mx-auto mt-12">
+                        <div class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#151c30] p-8 sm:p-12 shadow-2xl shadow-slate-300/30 dark:shadow-black/30">
+                            <div class="absolute -top-20 -right-20 w-48 h-48 rounded-full bg-indigo-500/10 blur-3xl"></div>
+
+                            <div class="relative">
+                                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg shadow-indigo-500/20">
+                                    F
+                                </div>
+
+                                <h2 class="text-2xl sm:text-3xl font-bold mt-7">
+                                    Ready to explore with FlexaBot?
+                                </h2>
+
+                                <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400 leading-7 mt-4">
+                                    Sign in to start conversations, explore information, get coding assistance and discover new possibilities with your AI assistant.
+                                </p>
+
+                                <div class="flex flex-col sm:flex-row justify-center gap-3 mt-8">
+                                    <a href="register.html" class="px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+                                        Create Free Account
+                                    </a>
+                                    <a href="login.html" class="px-7 py-3.5 rounded-xl border border-slate-300 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/5 font-semibold transition">
+                                        Log In
+                                    </a>
+                                </div>
+
+                                <p class="text-xs text-slate-400 mt-6">
+                                    Your AI journey starts with an account.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-24 bg-white dark:bg-[#101729] border-y border-slate-200 dark:border-white/5">
+
+            <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+                <div class="max-w-2xl mx-auto text-center mb-14">
+                    <p class="text-sm font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest">
+                        What FlexaBot offers
+                    </p>
+
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-4">
+                        One assistant. Many possibilities.
+                    </h2>
+
+                    <p class="text-slate-600 dark:text-slate-400 mt-5 leading-7">
+                        From everyday questions to complex challenges, FlexaBot is designed to help you move forward.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Feature 1 -->
+                    <div class="card-hover p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#151c30]">
+                        <div class="text-3xl mb-5">✦</div>
+                        <h3 class="text-lg font-bold">Intelligent Conversations</h3>
+                        <p class="text-sm leading-7 text-slate-600 dark:text-slate-400 mt-3">
+                            Ask questions naturally and receive helpful answers with conversational context.
+                        </p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="card-hover p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#151c30]">
+                        <div class="text-3xl mb-5">⌕</div>
+                        <h3 class="text-lg font-bold">Web Research</h3>
+                        <p class="text-sm leading-7 text-slate-600 dark:text-slate-400 mt-3">
+                            Explore current information from the internet with relevant sources and references.
+                        </p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="card-hover p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#151c30]">
+                        <div class="text-3xl mb-5">&lt;/&gt;</div>
+                        <h3 class="text-lg font-bold">Coding Assistance</h3>
+                        <p class="text-sm leading-7 text-slate-600 dark:text-slate-400 mt-3">
+                            Understand programming, write code, find errors and improve your development skills.
+                        </p>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="card-hover p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#151c30]">
+                        <div class="text-3xl mb-5">文</div>
+                        <h3 class="text-lg font-bold">Multiple Languages</h3>
+                        <p class="text-sm leading-7 text-slate-600 dark:text-slate-400 mt-3">
+                            Communicate, translate and explore information across different languages.
+                        </p>
+                    </div>
+
+                    <!-- Feature 5 -->
+                    <div class="card-hover p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#151c30]">
+                        <div class="text-3xl mb-5">◈</div>
+                        <h3 class="text-lg font-bold">Learning & Research</h3>
+                        <p class="text-sm leading-7 text-slate-600 dark:text-slate-400 mt-3">
+                            Understand difficult topics, explore new subjects and organize your ideas.
+                        </p>
+                    </div>
+
+                    <!-- Feature 6 -->
+                    <div class="card-hover p-7 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#151c30]">
+                        <div class="text-3xl mb-5">◎</div>
+                        <h3 class="text-lg font-bold">Everyday Assistance</h3>
+                        <p class="text-sm leading-7 text-slate-600 dark:text-slate-400 mt-3">
+                            Get help with writing, planning, mathematics and everyday problem-solving.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how-it-works" class="py-24">
+
+            <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <p class="text-sm font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest">
+                        Simple to use
+                    </p>
+
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-4">
+                        How FlexaBot works
+                    </h2>
+
+                    <p class="text-slate-600 dark:text-slate-400 mt-5">
+                        Getting help should be simple. Just follow three easy steps.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-10">
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-100 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-2xl font-bold">
+                            01
+                        </div>
+                        <h3 class="font-bold text-xl mt-6">Ask anything</h3>
+                        <p class="text-sm leading-7 text-slate-600 dark:text-slate-400 mt-3">
+                            Write your question or explain what you need help with.
+                        </p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-purple-100 dark:bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center text-2xl font-bold">
+                            02
+                        </div>
+                        <h3 class="font-bold text-xl mt-6">AI processes your request</h3>
+                        <p class="text-sm leading-7 text-slate-600 dark:text-slate-400 mt-3">
+                            FlexaBot uses AI to understand your question and find a helpful response.
+                        </p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-100 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center text-2xl font-bold">
+                            03
+                        </div>
+                        <h3 class="font-bold text-xl mt-6">Explore the answer</h3>
+                        <p class="text-sm leading-7 text-slate-600 dark:text-slate-400 mt-3">
+                            Read the response, ask follow-up questions and continue learning.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-slate-100 dark:bg-[#101729]">
+            <div class="max-w-4xl mx-auto px-5 text-center">
+
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-2xl font-bold">
+                    F
+                </div>
+
+                <h2 class="text-3xl sm:text-4xl font-bold mt-6">
+                    Meet <span class="gradient-text">FlexaBot</span>
+                </h2>
+
+                <p class="text-slate-600 dark:text-slate-400 leading-8 mt-6">
+                    FlexaBot is built around a simple idea: useful knowledge and intelligent assistance should be easier to access.
+                    Whether you are a student, developer, researcher or curious learner, FlexaBot aims to make your everyday tasks easier.
+                </p>
+
+                <a href="register.html" class="inline-flex mt-8 px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+                    Get Started
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-white/10 py-8">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+
+            <a href="index.html" class="text-xl font-extrabold">
+                Flexa<span class="gradient-text">Bot</span>
+            </a>
+
+            <p class="text-sm text-slate-500 dark:text-slate-400 text-center">
+                Your AI assistant for everything.
+            </p>
+
+            <p class="text-xs text-slate-500 dark:text-slate-500">
+                © 2026 FlexaBot. All rights reserved.
+            </p>
+
+        </div>
+    </footer>
+
+    <!-- Temporary homepage interactions -->
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+
+        // Apply the saved theme
+        const savedTheme = localStorage.getItem('flexabot-theme');
+
+        if (savedTheme === 'light') {
+            document.documentElement.classList.remove('dark');
+        } else {
+            document.documentElement.classList.add('dark');
+        }
+
+        updateThemeIcon();
+
+        // Switch between dark and light themes
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+
+            const currentTheme = document.documentElement.classList.contains('dark')
+                ? 'dark'
+                : 'light';
+
+            localStorage.setItem('flexabot-theme', currentTheme);
+            updateThemeIcon();
+        });
+
+        function updateThemeIcon() {
+            const isDark = document.documentElement.classList.contains('dark');
+            themeIcon.textContent = isDark ? '☀' : '☾';
+        }
+
+
+    </script>
+
+</body>
+</html>

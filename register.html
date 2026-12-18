@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your FlexaBot account and start exploring your AI assistant.">
+    <meta name="theme-color" content="#0b1020">
+
+    <title>Create Account | FlexaBot</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#6366f1',
+                            purple: '#8b5cf6'
+                        }
+                    }
+                }
+            }
+        };
+
+        // Apply saved theme
+        const savedTheme = localStorage.getItem('flexabot-theme');
+
+        if (
+            savedTheme === 'dark' ||
+            (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        ) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0b1020] dark:text-white font-sans transition-colors duration-300">
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-[#0b1020]/90 backdrop-blur-xl">
+
+        <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between">
+
+            <!-- FlexaBot Logo -->
+            <a href="index.html" class="flex items-center gap-3">
+
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/20">
+                    F
+                </div>
+
+                <span class="text-2xl font-extrabold tracking-tight">
+                    Flexa<span class="gradient-text">Bot</span>
+                </span>
+
+            </a>
+
+            <!-- Theme Toggle -->
+            <button
+                id="themeToggle"
+                type="button"
+                aria-label="Switch color theme"
+                title="Switch color theme"
+                class="w-10 h-10 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center transition"
+            >
+                <span id="themeIcon">☾</span>
+            </button>
+
+        </nav>
+
+    </header>
+
+    <!-- Registration Section -->
+    <main class="min-h-[80vh] flex items-center justify-center px-5 py-12">
+
+        <div class="w-full max-w-md">
+
+            <!-- Heading -->
+            <div class="text-center mb-8">
+
+                <h1 class="text-3xl font-extrabold tracking-tight">
+                    Create your account
+                </h1>
+
+                <p class="text-slate-500 dark:text-slate-400 mt-3">
+                    Get started with FlexaBot today.
+                </p>
+
+            </div>
+
+            <!-- Registration Form -->
+            <form id="registerForm" class="space-y-5">
+
+                <!-- Full Name -->
+                <div>
+
+                    <label for="name" class="block text-sm font-semibold mb-2">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        minlength="2"
+                        required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#151c30] outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
+                    >
+
+                </div>
+
+                <!-- Email Address -->
+                <div>
+
+                    <label for="email" class="block text-sm font-semibold mb-2">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#151c30] outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
+                    >
+
+                </div>
+
+                <!-- Password -->
+                <div>
+
+                    <label for="password" class="block text-sm font-semibold mb-2">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#151c30] outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
+                    >
+
+                    <p class="text-xs text-slate-400 mt-2">
+                        Password must contain at least 8 characters.
+                    </p>
+
+                </div>
+
+                <!-- Confirm Password -->
+                <div>
+
+                    <label for="confirmPassword" class="block text-sm font-semibold mb-2">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#151c30] outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
+                    >
+
+                </div>
+
+                <!-- Validation Message -->
+                <p id="message" class="text-sm" role="alert" aria-live="polite"></p>
+
+                <!-- Create Account Button -->
+                <button
+                    type="submit"
+                    class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition shadow-lg shadow-indigo-600/20"
+                >
+                    Create Account
+                </button>
+
+            </form>
+
+            <!-- Login Link -->
+            <p class="text-center text-sm text-slate-500 dark:text-slate-400 mt-7">
+
+                Already have an account?
+
+                <a href="login.html" class="text-indigo-500 font-semibold hover:text-purple-500 transition">
+                    Log in
+                </a>
+
+            </p>
+
+            <!-- Footer -->
+            <p class="text-center text-xs text-slate-400 mt-10">
+                © 2026 FlexaBot. All rights reserved.
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Shared Utilities -->
+    <script src="script.js"></script>
+
+    <!-- JavaScript -->
+    <script>
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+
+        function updateThemeIcon() {
+
+            const isDark = document.documentElement.classList.contains('dark');
+
+            themeIcon.textContent = isDark ? '☀' : '☾';
+
+        }
+
+        updateThemeIcon();
+
+        themeToggle.addEventListener('click', () => {
+
+            const isDark = document.documentElement.classList.toggle('dark');
+
+            localStorage.setItem(
+                'flexabot-theme',
+                isDark ? 'dark' : 'light'
+            );
+
+            updateThemeIcon();
+
+        });
+
+
+        // Registration Submission
+        const registerForm = document.getElementById('registerForm');
+        const message = document.getElementById('message');
+        const submitButton = registerForm.querySelector('button[type="submit"]');
+
+        registerForm.addEventListener('submit', async function (event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            message.className = 'text-sm text-red-500';
+
+            if (name.length < 2) {
+
+                message.textContent = 'Please enter a valid name.';
+                return;
+
+            }
+
+            if (password.length < 8) {
+
+                message.textContent = 'Password must be at least 8 characters.';
+                return;
+
+            }
+
+            if (password !== confirmPassword) {
+
+                message.textContent = 'Passwords do not match.';
+                return;
+
+            }
+
+            submitButton.disabled = true;
+            submitButton.textContent = 'Creating Account...';
+            message.textContent = '';
+
+            try {
+                const { ok, data } = await FlexaBot.api.request('/auth/register', {
+                    method: 'POST',
+                    body: { name, email, password }
+                });
+
+                if (!ok) {
+                    message.className = 'text-sm text-red-500';
+                    message.textContent =
+                        (data && (data.message || (data.error && data.error.message))) ||
+                        'Registration failed. Please try again.';
+                    return;
+                }
+
+                if (data && data.token) {
+                    FlexaBot.auth.setSession(data.token, data.user, true);
+                }
+
+                message.className = 'text-sm text-green-500';
+                message.textContent = (data && data.message) || 'Account created successfully! Redirecting...';
+
+                setTimeout(() => {
+                    window.location.replace(data && data.token ? 'chat.html' : 'login.html');
+                }, 600);
+            } catch (error) {
+                message.className = 'text-sm text-red-500';
+                message.textContent = 'Unable to connect to the server. Please make sure the backend is running.';
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Create Account';
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
