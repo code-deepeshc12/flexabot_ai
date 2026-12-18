@@ -6,6 +6,7 @@ const cors = require('cors');
 const db = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
+const conversationRoutes = require('./routes/conversationRoutes');
 const { notFoundHandler, globalErrorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -70,9 +71,10 @@ app.get('/api/health', async (req, res) => {
     });
 });
 
-// Authentication & protected user routes
+// Authentication, user & conversation routes
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/conversations', conversationRoutes);
 
 // 404 & global error handlers (must remain registered after all routes)
 app.use(notFoundHandler);

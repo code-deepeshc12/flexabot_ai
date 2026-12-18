@@ -168,7 +168,7 @@
                     </button>
 
                     <div>
-                        <h1 class="font-bold text-sm sm:text-base">
+                        <h1 id="conversationTitle" class="font-bold text-sm sm:text-base">
                             New Conversation
                         </h1>
 
@@ -297,7 +297,7 @@
 
                     </form>
 
-                    <p class="text-center text-xs text-slate-400 mt-3">
+                    <p id="chatStatus" class="text-center text-xs text-slate-400 mt-3">
                         FlexaBot can make mistakes. Verify important information.
                     </p>
 
@@ -359,64 +359,236 @@
         // Chat Interface
         const messageForm = document.getElementById('messageForm');
         const messageInput = document.getElementById('messageInput');
+        const sendButton = messageForm.querySelector('button[type="submit"]');
         const chatMessages = document.getElementById('chatMessages');
         const welcomeScreen = document.getElementById('welcomeScreen');
         const chatHistory = document.getElementById('chatHistory');
         const emptyHistory = document.getElementById('emptyHistory');
+        const conversationTitle = document.getElementById('conversationTitle');
+        const chatStatus = document.getElementById('chatStatus');
 
+        const DEFAULT_STATUS_TEXT = 'FlexaBot can make mistakes. Verify important information.';
         let conversations = [];
         let activeConversation = null;
+        let isSending = false;
 
-        function createConversation() {
+        function setChatStatus(text, isError = false) {
+            if (!chatStatus) return;
+            chatStatus.textContent = text;
+            chatStatus.classList.toggle('text-red-500', isError);
+            chatStatus.classList.toggle('text-slate-400', !isError);
+        }
 
-            const conversation = {
-                id: Date.now(),
-                title: 'New conversation',
+        function updateHeaderTitle() {
+            const current = conversations.find(item => item.id === activeConversation);
+            conversationTitle.textContent = current ? current.title : 'New Conversation';
+        }
+
+        async function loadConversations() {
+            try {
+                const { ok, status, data } = await FlexaBot.api.request('/conversations?page=1&limit=50');
+                if (status === 401) {
+                    FlexaBot.auth.clearSession();
+                    window.location.replace('login.html');
+                    return;
+                }
+                if (!ok || !data) {
+                    setChatStatus((data && data.error && data.error.message) || 'Failed to load conversation history.', true);
+                    return;
+                }
+
+                conversations = (data.conversations || []).map(conv => ({
+                    ...conv,
+                    messages: []
+                }));
+
+                renderHistory();
+                renderMessages();
+            } catch (error) {
+                setChatStatus('Unable to load conversation history. Please check server connection.', true);
+            }
+        }
+
+        async function createConversation() {
+            const { ok, data } = await FlexaBot.api.request('/conversations', {
+                method: 'POST',
+                body: {}
+            });
+
+            if (!ok || !data || !data.conversation) {
+                throw new Error((data && data.error && data.error.message) || 'Could not create conversation.');
+            }
+
+            const created = {
+                ...data.conversation,
                 messages: []
             };
 
-            conversations.unshift(conversation);
-            activeConversation = conversation.id;
-
-            emptyHistory.classList.add('hidden');
+            conversations.unshift(created);
+            activeConversation = created.id;
 
             renderHistory();
             renderMessages();
+            return created;
+        }
 
+        async function selectConversation(conversationId) {
+            activeConversation = conversationId;
+            renderHistory();
+
+            try {
+                const { ok, data } = await FlexaBot.api.request(`/conversations/${conversationId}`);
+                if (!ok || !data || !data.conversation) {
+                    setChatStatus((data && data.error && data.error.message) || 'Failed to load conversation.', true);
+                    return;
+                }
+
+                const idx = conversations.findIndex(item => item.id === conversationId);
+                const loaded = {
+                    ...data.conversation,
+                    messages: data.messages || []
+                };
+
+                if (idx >= 0) {
+                    conversations[idx] = loaded;
+                } else {
+                    conversations.unshift(loaded);
+                }
+
+                renderHistory();
+                renderMessages();
+                setChatStatus(DEFAULT_STATUS_TEXT);
+            } catch (error) {
+                setChatStatus('Failed to load conversation messages.', true);
+            }
+        }
+
+        async function renameConversation(conversationId) {
+            const current = conversations.find(item => item.id === conversationId);
+            if (!current) return;
+
+            const nextTitle = prompt('Rename conversation:', current.title);
+            if (nextTitle === null) return;
+
+            const trimmed = nextTitle.trim();
+            if (!trimmed) {
+                setChatStatus('Conversation title cannot be empty.', true);
+                return;
+            }
+
+            try {
+                const { ok, data } = await FlexaBot.api.request(`/conversations/${conversationId}`, {
+                    method: 'PATCH',
+                    body: { title: trimmed }
+                });
+
+                if (!ok || !data || !data.conversation) {
+                    setChatStatus((data && data.error && data.error.message) || 'Failed to rename conversation.', true);
+                    return;
+                }
+
+                current.title = data.conversation.title;
+                current.updatedAt = data.conversation.updatedAt;
+                renderHistory();
+                updateHeaderTitle();
+                setChatStatus('Conversation renamed.');
+            } catch (error) {
+                setChatStatus('Unable to rename conversation.', true);
+            }
+        }
+
+        async function deleteConversation(conversationId) {
+            const confirmed = confirm('Delete this conversation and all of its messages?');
+            if (!confirmed) return;
+
+            try {
+                const { ok, data } = await FlexaBot.api.request(`/conversations/${conversationId}`, {
+                    method: 'DELETE'
+                });
+
+                if (!ok) {
+                    setChatStatus((data && data.error && data.error.message) || 'Failed to delete conversation.', true);
+                    return;
+                }
+
+                conversations = conversations.filter(item => item.id !== conversationId);
+                if (activeConversation === conversationId) {
+                    activeConversation = null;
+                }
+
+                renderHistory();
+                renderMessages();
+                setChatStatus('Conversation deleted.');
+            } catch (error) {
+                setChatStatus('Unable to delete conversation.', true);
+            }
         }
 
         function renderHistory() {
 
             chatHistory.innerHTML = '';
 
+            if (conversations.length === 0) {
+                emptyHistory.classList.remove('hidden');
+                chatHistory.appendChild(emptyHistory);
+                updateHeaderTitle();
+                return;
+            }
+
+            emptyHistory.classList.add('hidden');
+
             conversations.forEach(conversation => {
 
-                const button = document.createElement('button');
+                const item = document.createElement('div');
+                const isActive = conversation.id === activeConversation;
 
-                button.type = 'button';
-
-                button.className =
-                    'w-full text-left px-3 py-3 rounded-xl text-sm truncate transition ' +
-                    (conversation.id === activeConversation
+                item.className =
+                    'group flex items-center gap-1 rounded-xl transition ' +
+                    (isActive
                         ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400'
                         : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5');
 
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'flex-1 min-w-0 text-left px-3 py-3 text-sm truncate';
                 button.textContent = conversation.title;
+                button.title = conversation.title;
 
                 button.addEventListener('click', () => {
-
-                    activeConversation = conversation.id;
-
-                    renderHistory();
-                    renderMessages();
-
+                    selectConversation(conversation.id);
                     closeSidebar();
-
                 });
 
-                chatHistory.appendChild(button);
+                const renameBtn = document.createElement('button');
+                renameBtn.type = 'button';
+                renameBtn.className = 'opacity-0 group-hover:opacity-100 focus:opacity-100 px-1.5 py-1 text-xs text-slate-400 hover:text-indigo-500 transition';
+                renameBtn.textContent = '✎';
+                renameBtn.title = 'Rename conversation';
+                renameBtn.setAttribute('aria-label', `Rename ${conversation.title}`);
+                renameBtn.addEventListener('click', event => {
+                    event.stopPropagation();
+                    renameConversation(conversation.id);
+                });
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.type = 'button';
+                deleteBtn.className = 'opacity-0 group-hover:opacity-100 focus:opacity-100 pr-2.5 pl-1 py-1 text-sm text-slate-400 hover:text-red-500 transition';
+                deleteBtn.textContent = '×';
+                deleteBtn.title = 'Delete conversation';
+                deleteBtn.setAttribute('aria-label', `Delete ${conversation.title}`);
+                deleteBtn.addEventListener('click', event => {
+                    event.stopPropagation();
+                    deleteConversation(conversation.id);
+                });
+
+                item.appendChild(button);
+                item.appendChild(renameBtn);
+                item.appendChild(deleteBtn);
+                chatHistory.appendChild(item);
 
             });
+
+            updateHeaderTitle();
 
         }
 
@@ -428,7 +600,7 @@
 
             chatMessages.innerHTML = '';
 
-            if (!conversation || conversation.messages.length === 0) {
+            if (!conversation || !conversation.messages || conversation.messages.length === 0) {
 
                 chatMessages.appendChild(welcomeScreen);
 
@@ -442,8 +614,8 @@
 
                 const row = document.createElement('div');
 
-                row.className = 'max-w-3xl mx-auto mb-6 flex ' +
-                    (message.role === 'user' ? 'justify-end' : 'justify-start');
+                row.className = 'max-w-3xl mx-auto mb-6 flex flex-col ' +
+                    (message.role === 'user' ? 'items-end' : 'items-start');
 
                 const bubble = document.createElement('div');
 
@@ -454,6 +626,14 @@
                 bubble.textContent = message.content;
 
                 row.appendChild(bubble);
+
+                if (message.createdAt) {
+                    const timeLabel = document.createElement('span');
+                    timeLabel.className = 'text-[11px] text-slate-400 mt-1 px-1';
+                    timeLabel.textContent = FlexaBot.date.formatTime(message.createdAt);
+                    row.appendChild(timeLabel);
+                }
+
                 chatMessages.appendChild(row);
 
             });
@@ -463,40 +643,55 @@
         }
 
 
-        // Send Message
-        function sendMessage(text) {
+        // Send Message (persists user message to MySQL; AI response integration is Phase 4)
+        async function sendMessage(text) {
 
             const content = text.trim();
 
-            if (!content) return;
+            if (!content || isSending) return;
 
-            if (!activeConversation) {
-                createConversation();
+            isSending = true;
+            sendButton.disabled = true;
+
+            try {
+                if (!activeConversation) {
+                    await createConversation();
+                }
+
+                const { ok, data } = await FlexaBot.api.request(`/conversations/${activeConversation}/messages`, {
+                    method: 'POST',
+                    body: { role: 'user', content }
+                });
+
+                if (!ok || !data || !data.message) {
+                    setChatStatus((data && data.error && data.error.message) || 'Failed to save message.', true);
+                    return;
+                }
+
+                const conversation = conversations.find(
+                    item => item.id === activeConversation
+                );
+
+                if (conversation) {
+                    conversation.messages = conversation.messages || [];
+                    conversation.messages.push(data.message);
+                    if (data.conversation && data.conversation.title) {
+                        conversation.title = data.conversation.title;
+                    }
+                }
+
+                renderHistory();
+                renderMessages();
+
+                messageInput.value = '';
+                messageInput.style.height = 'auto';
+                setChatStatus('Message saved. AI responses will be enabled in the next phase.');
+            } catch (error) {
+                setChatStatus('Unable to save message. Please verify the backend server is running.', true);
+            } finally {
+                isSending = false;
+                sendButton.disabled = false;
             }
-
-            const conversation = conversations.find(
-                item => item.id === activeConversation
-            );
-
-            conversation.messages.push({
-                role: 'user',
-                content: content
-            });
-
-            if (conversation.messages.length === 1) {
-                conversation.title = content.slice(0, 30);
-            }
-
-            conversation.messages.push({
-                role: 'assistant',
-                content: 'The AI service is not connected yet. We will connect the FlexaBot AI API in a later development step.'
-            });
-
-            renderHistory();
-            renderMessages();
-
-            messageInput.value = '';
-            messageInput.style.height = 'auto';
 
         }
 
@@ -551,9 +746,14 @@
 
 
         // New Chat
-        document.getElementById('newChat').addEventListener('click', () => {
+        document.getElementById('newChat').addEventListener('click', async () => {
 
-            createConversation();
+            try {
+                await createConversation();
+                setChatStatus(DEFAULT_STATUS_TEXT);
+            } catch (error) {
+                setChatStatus(error.message || 'Unable to create conversation.', true);
+            }
             closeSidebar();
 
             messageInput.focus();
@@ -561,7 +761,7 @@
         });
 
 
-        // Verify active session with backend & update user avatar
+        // Verify active session with backend, update user avatar & load chat history
         FlexaBot.auth.verifySession().then(user => {
             if (!user) return;
             const displayName = user.name || user.username || 'U';
@@ -570,6 +770,7 @@
                 avatar.textContent = displayName.trim().charAt(0).toUpperCase() || 'U';
                 avatar.title = displayName;
             }
+            loadConversations();
         });
 
         // Logout
