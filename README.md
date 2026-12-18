@@ -1,212 +1,89 @@
-# 🤖 FlexaBot AI
+# FlexaBot AI
 
-\<h1 align="center">   \<img src="assets/flexabot-logo.png" alt="FlexaBot AI" width="320"> \</h1>
+\<p align="center">   \<img src="assets/flexabot-logo.png" alt="FlexaBot AI Logo" width="180"> \</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Status-Under%20Development-orange?style=flat-square](https://img.shields.io/badge/Status-Under%20Development-orange?style=flat-square)" alt="Development Status">   \<img src="[https://img.shields.io/badge/Frontend-HTML5%20%7C%20Tailwind%20CSS-blue?style=flat-square](https://img.shields.io/badge/Frontend-HTML5%20%7C%20Tailwind%20CSS-blue?style=flat-square)" alt="Frontend">   \<img src="[https://img.shields.io/badge/Backend-Node.js%20%7C%20Express-green?style=flat-square](https://img.shields.io/badge/Backend-Node.js%20%7C%20Express-green?style=flat-square)" alt="Backend">   \<img src="[https://img.shields.io/badge/Database-MySQL-blue?style=flat-square](https://img.shields.io/badge/Database-MySQL-blue?style=flat-square)" alt="Database">   \<img src="[https://img.shields.io/badge/AI-Powered-8B5CF6?style=flat-square](https://img.shields.io/badge/AI-Powered-8B5CF6?style=flat-square)" alt="AI Powered"> \</p>
+\<h3 align="center">Your Ideas. Your Questions. One Intelligent Assistant.\</h3>
 
-\<p align="center">   \<strong>Beyond Conversations. Into Possibilities.\</strong> \</p>
+\<p align="center">   A modern AI-powered chatbot built to make learning, exploring, and problem-solving easier. \</p>
 
-\<p align="center">   Your intelligent AI companion for learning, creating, exploring, and discovering new possibilities. \</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Status-Under%20Development-orange?style=flat-square](https://img.shields.io/badge/Status-Under%20Development-orange?style=flat-square)" alt="Status">
+&#x20; \<img src="[https://img.shields.io/badge/Frontend-HTML%20%7C%20Tailwind%20CSS-blue?style=flat-square](https://img.shields.io/badge/Frontend-HTML%20%7C%20Tailwind%20CSS-blue?style=flat-square)" alt="Frontend">
+&#x20; \<img src="[https://img.shields.io/badge/Backend-Node.js%20%7C%20Express-green?style=flat-square](https://img.shields.io/badge/Backend-Node.js%20%7C%20Express-green?style=flat-square)" alt="Backend">
+&#x20; \<img src="[https://img.shields.io/badge/Database-MySQL-blue?style=flat-square](https://img.shields.io/badge/Database-MySQL-blue?style=flat-square)" alt="Database">
+\</p>
 
 ---
 
-FlexaBot AI is a web-based artificial intelligence chatbot designed to make intelligent assistance accessible through a simple, modern, and interactive conversational interface.
+## ✨ About FlexaBot
 
-Built with a focus on usability, personalization, and extensibility, FlexaBot brings AI-powered conversations into one unified platform.
+**FlexaBot AI** is a web-based conversational platform that connects users with artificial intelligence through a simple and intuitive interface.
 
-Ask questions, explore ideas, learn programming, understand complex topics, and interact with artificial intelligence through a streamlined chat experience.
+Whether you're learning something new, exploring technology, writing code, or developing ideas, FlexaBot provides a dedicated space to interact with AI.
 
-**One platform. Endless questions. Smarter possibilities.**
+The goal is simple: make intelligent assistance easier to access, easier to understand, and more useful in everyday life.
 
-## Preview
+## 🚀 Key Features
 
-\<p align="center">   \<img src="assets/flexabot-preview\.png" alt="FlexaBot AI Application Preview" width="850"> \</p>
+| Feature                | Description                                           |
+| ---------------------- | ----------------------------------------------------- |
+| 🧠 AI Chat             | Interact with an AI assistant using natural language. |
+| 🔐 User Authentication | Register and securely access your account.            |
+| 💬 Chat Interface      | Enjoy a dedicated conversational workspace.           |
+| ⚙️ Personal Settings   | Manage application preferences.                       |
+| 🎨 Modern Design       | Clean interface with a distinctive violet theme.      |
+| 📱 Responsive Layout   | Designed to adapt to different screen sizes.          |
 
-\<p align="center">   \<i>A modern conversational experience designed around simplicity and intelligence.\</i> \</p>
+## 🖥️ Application Preview
 
-## Why FlexaBot?
+\<p align="center">
+&#x20; \<img src="assets/flexabot-preview\.png" alt="FlexaBot Application Preview" width="850">
+\</p>
 
-Artificial intelligence is transforming the way people learn, work, create, and solve problems. However, accessing intelligent assistance should not require complicated tools or technical knowledge.
+\<p align="center">
+&#x20; \<i>A simple, focused interface for intelligent conversations.\</i>
+\</p>
 
-FlexaBot aims to bridge that gap.
+## 🛠️ Built With
 
-- **Ask Anything:** Interact with AI using natural language.
-- **Learn Without Limits:** Explore programming, technology, science, and general knowledge.
-- **Think Creatively:** Brainstorm ideas, develop concepts, and explore possibilities.
-- **Stay Organized:** Access a dedicated environment for conversational interactions.
-- **Personalize Your Experience:** Manage your account and application preferences.
+FlexaBot uses a lightweight web stack with a separate backend and database.
 
-## Features
+| Technology   | Purpose                |
+| ------------ | ---------------------- |
+| HTML5        | Page structure         |
+| Tailwind CSS | Responsive styling     |
+| JavaScript   | Frontend functionality |
+| Node.js      | Backend runtime        |
+| Express.js   | REST API               |
+| MySQL        | Data storage           |
+| JWT          | Authentication         |
+| bcryptjs     | Password hashing       |
 
-### 🧠 AI-Powered Conversations
+## 🏗️ System Architecture
 
-- Interactive AI chatbot interface.
-- Natural language communication.
-- AI-generated responses.
-- Support for educational and technical discussions.
-- Foundation for contextual conversations.
-
-### 🔐 Authentication & Accounts
-
-- User registration.
-- Secure login.
-- Password hashing.
-- JWT-based authentication.
-- Protected backend routes.
-
-### 💬 Chat Experience
-
-- Dedicated conversational interface.
-- User-friendly message interaction.
-- Organized chat environment.
-- Foundation for persistent conversation history.
-
-### 🎨 Modern User Interface
-
-- Clean and minimal design.
-- Violet-inspired visual identity.
-- Responsive layouts.
-- Interactive navigation.
-- Tailwind CSS styling.
-
-### ⚙️ Application Settings
-
-- Dedicated settings interface.
-- User preferences.
-- Theme customization foundation.
-- Personalized application experience.
-
-## Getting Started
-
-Follow these instructions to run FlexaBot on your local machine.
-
-### Requirements
-
-Before installation, ensure that you have:
-
-| Requirement | Purpose                 |
-| ----------- | ----------------------- |
-| Node.js     | Backend runtime         |
-| npm         | Package management      |
-| MySQL       | Database management     |
-| Git         | Version control         |
-| VS Code     | Recommended code editor |
-
-### Installation
-
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/YOUR-USERNAME/FlexaBot.git
-```
-
-```bash
-cd FlexaBot
-```
-
-**2. Install backend dependencies**
-
-```bash
-cd backend
-npm install
-```
-
-**3. Configure environment variables**
-
-Create a `.env` file inside the `backend` directory.
-
-Use `.env.example` as your configuration reference.
-
-Example configuration:
-
-```env
-PORT=5000
-
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=your_password
-DB_NAME=flexabot
-
-JWT_SECRET=your_secure_secret
-
-OPENAI_API_KEY=your_api_key
-```
-
-Use the exact environment variable names required by the project's configuration.
-
-**4. Set up the database**
-
-Open MySQL or phpMyAdmin and create the database:
-
-```sql
-CREATE DATABASE flexabot;
-```
-
-Run the database initialization scripts provided in the repository.
-
-**5. Start the backend server**
-
-```bash
-npm run dev
-```
-
-Alternatively:
-
-```bash
-node server.js
-```
-
-**6. Launch the frontend**
-
-Open the frontend using VS Code Live Server or another local development server.
-
-Visit the application's landing page in your browser.
-
-You're ready to explore FlexaBot!
-
-## How It Works
-
-FlexaBot follows a client-server architecture that connects the frontend, backend, database, and AI service.
+The application follows a client-server architecture.
 
 ```mermaid
 flowchart TD
-    A["👤 User"] --> B["🌐 Frontend Interface"]
-    B --> C["⚡ Express.js Backend"]
-    C --> D["🔐 Authentication"]
-    C --> E["🗄️ MySQL Database"]
-    C --> F["🧠 AI Model API"]
+    A["User"] --> B["FlexaBot Web Interface"]
+    B --> C["Node.js / Express API"]
+    C --> D["Authentication"]
+    C --> E["MySQL Database"]
+    C --> F["AI Service"]
     F --> C
     C --> B
-    B --> A
 ```
 
-### Conversation Workflow
+**How it works:**
 
-1. A user enters a message in the chat interface.
-2. The frontend sends the request to the backend.
-3. The backend validates the request and user session.
-4. The backend communicates with the configured AI service.
-5. The AI generates a response.
-6. The backend returns the response to the frontend.
-7. FlexaBot displays the response in the conversation interface.
+1. The user interacts with the web interface.
+2. The frontend sends requests to the backend.
+3. The backend validates requests and handles application logic.
+4. Database operations are performed when required.
+5. AI requests are processed through the configured AI service.
+6. The response is returned to the frontend.
 
-## Technology Stack
-
-\<p align="center">   \<img src="[https://skillicons.dev/icons?i=html,tailwind,js,nodejs,express,mysql,git,github,vscode](https://skillicons.dev/icons?i=html,tailwind,js,nodejs,express,mysql,git,github,vscode)" alt="Technology Stack"> \</p>
-
-| Technology   | Application               |
-| ------------ | ------------------------- |
-| HTML5        | Frontend structure        |
-| Tailwind CSS | Interface styling         |
-| JavaScript   | Frontend functionality    |
-| Node.js      | Server-side runtime       |
-| Express.js   | Backend framework         |
-| MySQL        | Relational database       |
-| JWT          | Authentication            |
-| bcryptjs     | Password hashing          |
-| dotenv       | Environment configuration |
-
-## Project Structure
+## 📂 Project Structure
 
 ```text
 FlexaBot/
@@ -232,97 +109,149 @@ FlexaBot/
 │
 ├── assets/
 │   ├── flexabot-logo.png
-│   ├── flexabot-preview.png
-│   └── screenshots/
+│   └── flexabot-preview.png
 │
 ├── .gitignore
 └── README.md
 ```
 
-*This is a representative structure. Refer to the actual repository for the current implementation.*
+*The structure is illustrative; use the actual repository structure if files have been reorganized.*
 
-## API
+## ⚡ Getting Started
 
-FlexaBot uses RESTful API architecture for communication between the frontend and backend.
+Follow these steps to run the project locally.
 
-**Local API Base URL**
+### Prerequisites
+
+- [Node.js](https://nodejs.org/)
+- [MySQL](https://www.mysql.com/)
+- [Git](https://git-scm.com/)
+- Visual Studio Code (recommended)
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR-USERNAME/FlexaBot.git
+cd FlexaBot
+```
+
+### 2. Install backend dependencies
+
+```bash
+cd backend
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env` file inside the `backend` directory.
+
+Use `.env.example` as your reference and provide the required configuration values.
+
+**Important:** Use the exact variable names defined in the project's environment configuration.
+
+### 4. Set up MySQL
+
+Create the project database using MySQL or phpMyAdmin.
+
+```sql
+CREATE DATABASE flexabot;
+```
+
+Run the database initialization scripts included in the project, if provided.
+
+### 5. Start the backend
+
+Use the development command configured in `backend/package.json`.
+
+For example:
+
+```bash
+npm run dev
+```
+
+### 6. Open the frontend
+
+Launch the frontend using VS Code Live Server or your configured local development server.
+
+Open the landing page in your browser.
+
+You're ready to explore FlexaBot!
+
+## 🔌 API
+
+The backend provides REST API endpoints for communication with the frontend.
+
+**Local development address:**
 
 ```text
 http://localhost:5000
 ```
 
-| Method | Endpoint      | Description   |
-| ------ | ------------- | ------------- |
-| GET    | `/`           | Server status |
-| GET    | `/api/health` | Health check  |
+| Method | Endpoint      | Purpose         |
+| ------ | ------------- | --------------- |
+| GET    | `/`           | Server response |
+| GET    | `/api/health` | Health check    |
 
-Authentication, chat, conversation, and settings endpoints depend on the implemented backend routes.
+*Refer to the backend routes for the complete list of implemented endpoints.*
 
-## Security
+## 🔒 Security
 
-Security is an important part of FlexaBot's architecture.
+FlexaBot follows security practices designed to protect user accounts and application data.
 
-Current security technologies and practices include:
-
-- Password hashing using bcryptjs.
+- Password hashing with bcryptjs.
 - JWT-based authentication.
-- Protected API routes.
-- Environment variables for sensitive configuration.
-- Backend-side request validation.
-- Controlled communication with external AI services.
+- Protected backend routes.
+- Environment-based configuration.
+- Server-side request validation.
+- Sensitive credentials kept outside source control.
 
-Never commit `.env` files, API keys, database passwords, or JWT secrets to GitHub.
+Never upload your `.env` file, API keys, or database credentials to GitHub.
 
-## Development Roadmap
+## 🔮 What's Next?
 
-FlexaBot is an evolving project, with several opportunities for future improvements.
+FlexaBot is an evolving project. Future improvements may include:
 
-- [ ] Complete AI service integration.
-- [ ] Persistent conversation storage.
-- [ ] Conversation history management.
+- [ ] Persistent chat history.
 - [ ] Context-aware AI memory.
+- [ ] Conversation search and management.
 - [ ] Message regeneration.
-- [ ] Conversation search.
-- [ ] Markdown response rendering.
-- [ ] Code syntax highlighting.
-- [ ] File and document analysis.
-- [ ] Web-assisted AI research.
-- [ ] AI personalization.
-- [ ] Improved mobile experience.
+- [ ] Markdown and code formatting.
+- [ ] Document and file analysis.
+- [ ] Web-assisted research.
+- [ ] Improved AI personalization.
 - [ ] Production deployment.
 
-## Contributing
+## 🤝 Contributing
 
-Contributions, suggestions, and improvements are welcome.
-
-If you're interested in AI, web development, or conversational systems, you're welcome to explore the project.
+Ideas, feedback, and improvements are welcome!
 
 1. Fork the repository.
-2. Create a new feature branch.
+2. Create a feature branch.
 3. Make your changes.
-4. Commit your improvements.
-5. Submit a Pull Request.
+4. Commit and push your work.
+5. Open a Pull Request.
 
-## About the Developer
+## 👨‍💻 Developer
 
 **Deepesh Chaudhary**
 
-IT Student | Web Developer | AI Enthusiast
+IT Student · Web Developer · AI Enthusiast
 
 Purbanchal University, Nepal
 
-Interested in artificial intelligence, software engineering, emerging technologies, and building practical digital solutions.
+Interested in artificial intelligence, software engineering, and building practical technology solutions.
 
 ---
 
-\<p align="center">   \<img src="assets/flexabot-logo.png" alt="FlexaBot AI" width="180"> \</p>
+\<p align="center">
+&#x20; \<img src="assets/flexabot-logo.png" alt="FlexaBot" width="100">
+\</p>
 
-\<h2 align="center">🤖 FlexaBot AI\</h2>
-
-\<p align="center">   \<strong>Beyond Conversations. Into Possibilities.\</strong> \</p>
-
-\<p align="center">   Explore ideas. Discover knowledge. Think beyond limits. \</p>
+\<h3 align="center">FlexaBot AI\</h3>
 
 \<p align="center">
-&#x20; Built with curiosity, creativity, and code. 🚀
+&#x20; \<strong>Think. Explore. Discover.\</strong>
+&#x20; \<br>
+&#x20; Built with curiosity and code. 🚀
 \</p>
