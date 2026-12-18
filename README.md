@@ -1,17 +1,8 @@
 # FlexaBot AI
 
-\<p align="center">   \<img src="assets/flexabot-logo.png" alt="FlexaBot AI Logo" width="180"> \</p>
+**Your Ideas. Your Questions. One Intelligent Assistant.**
 
-\<h3 align="center">Your Ideas. Your Questions. One Intelligent Assistant.\</h3>
-
-\<p align="center">   A modern AI-powered chatbot built to make learning, exploring, and problem-solving easier. \</p>
-
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Status-Under%20Development-orange?style=flat-square](https://img.shields.io/badge/Status-Under%20Development-orange?style=flat-square)" alt="Status">
-&#x20; \<img src="[https://img.shields.io/badge/Frontend-HTML%20%7C%20Tailwind%20CSS-blue?style=flat-square](https://img.shields.io/badge/Frontend-HTML%20%7C%20Tailwind%20CSS-blue?style=flat-square)" alt="Frontend">
-&#x20; \<img src="[https://img.shields.io/badge/Backend-Node.js%20%7C%20Express-green?style=flat-square](https://img.shields.io/badge/Backend-Node.js%20%7C%20Express-green?style=flat-square)" alt="Backend">
-&#x20; \<img src="[https://img.shields.io/badge/Database-MySQL-blue?style=flat-square](https://img.shields.io/badge/Database-MySQL-blue?style=flat-square)" alt="Database">
-\</p>
+A modern AI-powered chatbot built to make learning, exploring, and problem-solving easier.
 
 ---
 
@@ -25,39 +16,35 @@ The goal is simple: make intelligent assistance easier to access, easier to unde
 
 ## 🚀 Key Features
 
-| Feature                | Description                                           |
-| ---------------------- | ----------------------------------------------------- |
-| 🧠 AI Chat             | Interact with an AI assistant using natural language. |
-| 🔐 User Authentication | Register and securely access your account.            |
-| 💬 Chat Interface      | Enjoy a dedicated conversational workspace.           |
-| ⚙️ Personal Settings   | Manage application preferences.                       |
-| 🎨 Modern Design       | Clean interface with a distinctive violet theme.      |
-| 📱 Responsive Layout   | Designed to adapt to different screen sizes.          |
+| Feature | Description |
+|---|---|
+| 🧠 AI Chat | Interact with an AI assistant using natural language. |
+| 🔐 User Authentication | Register and securely access your account. |
+| 💬 Chat Interface | Enjoy a dedicated conversational workspace. |
+| ⚙️ Personal Settings | Manage application preferences. |
+| 🎨 Modern Design | Clean interface with a distinctive violet theme. |
+| 📱 Responsive Layout | Designed to adapt to different screen sizes. |
 
 ## 🖥️ Application Preview
 
-\<p align="center">
-&#x20; \<img src="assets/flexabot-preview\.png" alt="FlexaBot Application Preview" width="850">
-\</p>
+![FlexaBot Application Preview](assets/flexabot-preview.png)
 
-\<p align="center">
-&#x20; \<i>A simple, focused interface for intelligent conversations.\</i>
-\</p>
+* A simple, focused interface for intelligent conversations.*
 
 ## 🛠️ Built With
 
 FlexaBot uses a lightweight web stack with a separate backend and database.
 
-| Technology   | Purpose                |
-| ------------ | ---------------------- |
-| HTML5        | Page structure         |
-| Tailwind CSS | Responsive styling     |
-| JavaScript   | Frontend functionality |
-| Node.js      | Backend runtime        |
-| Express.js   | REST API               |
-| MySQL        | Data storage           |
-| JWT          | Authentication         |
-| bcryptjs     | Password hashing       |
+| Technology | Purpose |
+|---|---|
+| HTML5 | Page structure |
+| Tailwind CSS | Responsive styling |
+| JavaScript | Frontend functionality |
+| Node.js | Backend runtime |
+| Express.js | REST API |
+| MySQL | Data storage |
+| JWT | Authentication |
+| bcryptjs | Password hashing |
 
 ## 🏗️ System Architecture
 
@@ -108,7 +95,6 @@ FlexaBot/
 │   └── server.js
 │
 ├── assets/
-│   ├── flexabot-logo.png
 │   └── flexabot-preview.png
 │
 ├── .gitignore
@@ -176,8 +162,6 @@ Launch the frontend using VS Code Live Server or your configured local developme
 
 Open the landing page in your browser.
 
-You're ready to explore FlexaBot!
-
 ## 🔌 API
 
 The backend provides REST API endpoints for communication with the frontend.
@@ -188,10 +172,10 @@ The backend provides REST API endpoints for communication with the frontend.
 http://localhost:5000
 ```
 
-| Method | Endpoint      | Purpose         |
-| ------ | ------------- | --------------- |
-| GET    | `/`           | Server response |
-| GET    | `/api/health` | Health check    |
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | Server response |
+| GET | `/api/health` | Health check |
 
 *Refer to the backend routes for the complete list of implemented endpoints.*
 
@@ -244,14 +228,8 @@ Interested in artificial intelligence, software engineering, and building practi
 
 ---
 
-\<p align="center">
-&#x20; \<img src="assets/flexabot-logo.png" alt="FlexaBot" width="100">
-\</p>
+### FlexaBot AI
 
-\<h3 align="center">FlexaBot AI\</h3>
+**Think. Explore. Discover.**
 
-\<p align="center">
-&#x20; \<strong>Think. Explore. Discover.\</strong>
-&#x20; \<br>
-&#x20; Built with curiosity and code. 🚀
-\</p>
+*Built with curiosity and code.* 🚀
