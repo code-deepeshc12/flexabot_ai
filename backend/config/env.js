@@ -171,6 +171,9 @@ function loadAndValidateEnv(options = {}) {
         openai: Object.freeze({
             apiKey: openAiApiKey,
             model: (process.env.OPENAI_MODEL || 'gpt-4o-mini').trim(),
+            timeoutMs: parseInteger(process.env.OPENAI_TIMEOUT_MS, 60000, 'OPENAI_TIMEOUT_MS', 1000, 300000),
+            maxOutputTokens: parseInteger(process.env.OPENAI_MAX_OUTPUT_TOKENS, 2048, 'OPENAI_MAX_OUTPUT_TOKENS', 64, 16384),
+            contextLimit: parseInteger(process.env.OPENAI_CONTEXT_LIMIT, 20, 'OPENAI_CONTEXT_LIMIT', 1, 100),
             isConfigured: !openAiPlaceholder
         }),
         cors: Object.freeze({
